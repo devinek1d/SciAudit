@@ -1,0 +1,14 @@
+{
+  "paper": "arxiv-2505.16518v3",
+  "sha256": {
+    "schemas/prediction.schema.json": "9eee36003502beea2e587dff93c69f92828e406a44630a295f22d853cc2660c6",
+    "data/submission/inputs.jsonl": "d45f57e6b3ab2cae205aab19dd1f885109b4093fe33b8d80c53f559b4cad12fb",
+    "data/submission/manual.jsonl": "b3b991ff13d2a3be20652b1ed7bc5a10b5defb97bc4ac703c9a92e39d7af02f3",
+    "data/robustness-cub/original_inputs.jsonl": "8e1eab7d7240b1fb5e1bcc29503b34a7f9e174d18c08e48401e3dc7829e4f3cf",
+    "data/robustness-cub/variant_inputs.jsonl": "dffb2a3a2340d8a02c9110242202de7de4e0ebfb4e14608bb67808f10b7f68b8",
+    "data/robustness-cub/manifest.jsonl": "434807d6441fe92090b5fcb257dd6483e1d2fc81f3e639292580a365987f777c",
+    "data/robustness-cub/preliminary_references.jsonl": "7f1c82a23471b7a7d3840149adbc3b1ba24ccbf095d84f3fa49b04ad76c3a1c5",
+    "data/papers/arxiv-2505.16518v3.json": "0303b7f113addfbbaa46e629f75fd46362a2d62688ce5ab0e417fa829b3db3fd",
+    "C:/Users/79677/Desktop/\u0423\u043d\u0438\u0432\u0435\u0440/3 \u043a\u0443\u0440\u0441/\u044f\u0437\u044b\u043a\u043e\u0432\u044b\u0435 \u043c\u043e\u0434\u0435\u043b\u0438/\u043f\u0440\u043e\u0435\u043a\u0442/sciaudit-team/data/robustness-cub/papers/arxiv-2505.16518v3.json": "6fb4bc80cf92b2fcba47f7d424aa8d3db18b1716fb9735e94ddac8dc291a5be6"
+  }
+}
