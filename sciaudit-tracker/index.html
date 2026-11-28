@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciAudit · План проекта</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+  body { max-width: 38rem; margin: auto; padding: 1.25rem; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  h2 { margin: 1.4rem 0 .35rem; font-size: 1.05rem; }
+  p { margin: .4rem 0; }
+  progress { display: block; width: 100%; height: .8rem; accent-color: #43876c; }
+  .controls { margin-top: 1rem; }
+  .task { display: flex; align-items: start; gap: .6rem; padding: .6rem .2rem; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); cursor: pointer; }
+  input { accent-color: #43876c; width: 1.05rem; height: 1.05rem; margin: .2rem .25rem 0 0; vertical-align: text-top; flex: none; }
+  .task:has(input:checked) span { text-decoration: line-through; opacity: .65; }
+  .muted { font-size: .88rem; opacity: .78; }
+  [hidden] { display: none !important; }
+</style>
+<main>
+  <h1>SciAudit</h1>
+  <p class="muted">Evaluation of Test-Time Adaptation Under Computational Time Constraints</p>
+  <p id="status" aria-live="polite"></p>
+  <progress id="progress" aria-label="Прогресс проекта"></progress>
+  <p id="next"></p>
+  <label class="controls task"><input id="hide-done" type="checkbox">Скрыть выполненные</label>
+  <section>
+    <h2>Подготовка</h2>
+    <label class="task"><input type="checkbox" id="assignment" checked><span>Разобрать задание и требования к сдаче</span></label>
+    <label class="task"><input type="checkbox" id="selection" checked><span>Выбрать личную статью</span></label>
+  </section>
+  <section>
+    <h2>Данные и ручная разметка</h2>
+    <label class="task"><input type="checkbox" id="source" checked><span>Получить официальный PDF и сверить форматы с шаблоном</span></label>
+    <label class="task"><input type="checkbox" id="extract" checked><span>Извлечь полный текст, таблицы и подписи, записать метаданные</span></label>
+    <label class="task"><input type="checkbox" id="claims" checked><span>Собрать минимум 6 реальных утверждений на статью со ссылками на оригинал</span></label>
+    <label class="task"><input type="checkbox" id="manual" checked><span>Разметить утверждения с помощью Codex</span></label>
+  </section>
+  <section>
+    <h2>Команда и эксперименты</h2>
+    <label class="task"><input type="checkbox" id="team"><span>Уточнить команду, роли и дедлайн. Для контрольного прогона использовали ResNet</span></label>
+    <label class="task"><input type="checkbox" id="runs"><span>Проверить ответы бейзлайна и агента. Оба прогона завершены, сырые ответы и логи сохранены</span></label>
+    <label class="task"><input type="checkbox" id="review"><span>Перекрёстно проверить разметку и согласовать эталон</span></label>
+    <label class="task"><input type="checkbox" id="compare"><span>Пересчитать метрики по согласованной разметке и сравнить время проверки. Контрольный прогон и разбор ошибок готовы</span></label>
+    <label class="task"><input type="checkbox" id="robustness" checked><span>Прогнать тест устойчивости на 8 утверждениях и разобрать два случая</span></label>
+    <label class="task"><input type="checkbox" id="delivery" checked><span>Собрать и проверить локальный архив с отчётом, кодом и логами</span></label>
+  </section>
+  <p class="muted" id="storage-note">Отметки сохраняются в этом браузере.</p>
+</main>
+<script>
+  const key = 'sciaudit-project-checklist-alfarra24a';
+  const tasks = [...document.querySelectorAll('section input')];
+  const hideDone = document.querySelector('#hide-done');
+  const progress = document.querySelector('#progress');
+  const status = document.querySelector('#status');
+  const next = document.querySelector('#next');
+  const storageNote = document.querySelector('#storage-note');
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}') ?? {};
+    const needsUpdate = !saved.claimsReviewed || !saved.assistedAnnotationAccepted;
+    if (!saved.claimsReviewed) {
+      saved.claims = true;
+      saved.claimsReviewed = true;
+    }
+    if (!saved.assistedAnnotationAccepted) {
+      saved.manual = true;
+      saved.assistedAnnotationAccepted = true;
+    }
+    for (const task of tasks) {
+      if (typeof saved?.[task.id] === 'boolean') task.checked = saved[task.id];
+    }
+    hideDone.checked = saved?.hideDone === true;
+    if (needsUpdate) localStorage.setItem(key, JSON.stringify(saved));
+  } catch {
+    storageNote.textContent = 'Хранилище браузера недоступно. Отметки действуют до закрытия страницы.';
+  }
+
+  function render() {
+    const completed = tasks.filter(task => task.checked).length;
+    const upcoming = tasks.find(task => !task.checked);
+    progress.max = tasks.length;
+    progress.value = completed;
+    status.textContent = `Выполнено ${completed} из ${tasks.length}`;
+    next.textContent = upcoming ? `Следующий шаг — ${upcoming.nextElementSibling.textContent}` : 'Все задачи выполнены.';
+    for (const task of tasks) task.parentElement.hidden = hideDone.checked && task.checked;
+    for (const section of document.querySelectorAll('section')) {
+      section.hidden = !section.querySelector('.task:not([hidden])');
+    }
+  }
+
+  document.querySelector('main').addEventListener('change', () => {
+    const saved = Object.fromEntries(tasks.map(task => [task.id, task.checked]));
+    saved.hideDone = hideDone.checked;
+    saved.claimsReviewed = true;
+    saved.assistedAnnotationAccepted = true;
+    try {
+      localStorage.setItem(key, JSON.stringify(saved));
+    } catch {
+      storageNote.textContent = 'Хранилище браузера недоступно. Отметки действуют до закрытия страницы.';
+    }
+    render();
+  });
+  render();
+</script>
+

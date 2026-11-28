@@ -1,0 +1,6 @@
+{"instance_id": "resnet_01", "verdict": "warranted", "supporting_eids": ["b014"]}
+{"instance_id": "resnet_02", "verdict": "warranted", "supporting_eids": ["S3.SS1.p2.1"]}
+{"instance_id": "resnet_03", "verdict": "warranted", "supporting_eids": ["S4.T2.3", "S4.SS1.p3.1"]}
+{"instance_id": "resnet_04", "verdict": "warranted", "supporting_eids": ["S4.T3.3", "S4.SS1.p10.1"]}
+{"instance_id": "resnet_05", "verdict": "warranted", "supporting_eids": ["S4.SS1.p14.1"]}
+{"instance_id": "resnet_06", "verdict": "warranted", "supporting_eids": ["b084", "S4.T6.3.1", "S4.SS2.p5.1"]}
