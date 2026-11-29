@@ -43,7 +43,7 @@ SYSTEM = (
     "Return exactly one JSON object matching this schema: "
 )
 TOP_N = 20
-MAX_ATTEMPTS = 5
+MAX_ATTEMPTS = 40  # 503 'high demand' waves can last a while; quota errors still abort fast
 
 
 def tokens(text):
@@ -76,6 +76,18 @@ class PaperSearch:
         return [block for _, block in results[:limit] if _ > 0]
 
 
+
+def extract_json(content):
+    """Model sometimes wraps the JSON object in markdown fences."""
+    content = content.strip()
+    if content.startswith("```"):
+        content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    if not content.startswith("{"):
+        start, end = content.find("{"), content.rfind("}")
+        if start != -1 and end != -1:
+            content = content[start:end + 1]
+    return content
+
 def call_endpoint(endpoint, keys, request, log_path):
     """One request with key rotation and backoff; raises on daily-quota errors."""
     last_error = None
@@ -98,9 +110,9 @@ def call_endpoint(endpoint, keys, request, log_path):
             if "per day" in body or "quota" in body.lower() and "retry" not in body.lower():
                 if "per day" in body:
                     raise RuntimeError(f"Daily quota exhausted, stop instead of burning it. {body[:200]}")
-        except (URLError, TimeoutError, json.JSONDecodeError, KeyError) as error:
+        except (OSError, json.JSONDecodeError, KeyError) as error:
             last_error = repr(error)
-        time.sleep(min(30 * attempt, 90))
+        time.sleep(45)
     raise RuntimeError(f"Giving up after {MAX_ATTEMPTS} attempts. Last error: {last_error}")
 
 
@@ -147,7 +159,7 @@ def main():
         }
         content = call_endpoint(args.endpoint, keys, request,
                                 logs / f"{row['instance_id']}-response.json")
-        prediction = json.loads(content)
+        prediction = json.loads(extract_json(content))
         validate(prediction, SCHEMA)
         if prediction["instance_id"] != row["instance_id"]:
             raise ValueError(f"Wrong instance ID in response for {row['instance_id']}")
