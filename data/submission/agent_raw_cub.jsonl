@@ -1,0 +1,1 @@
+{"instance_id": "cub_01", "verdict": "warranted", "confidence": 1.0, "predicted_eids": ["b013"], "issue_tags": [], "rationale_short": "Table 1 in the paper provides exact statistics for the DRUID test split that match all the numbers and categories mentioned in the claim."}

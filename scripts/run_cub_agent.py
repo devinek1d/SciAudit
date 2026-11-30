@@ -76,9 +76,25 @@ def extract_json(content):
     if content.startswith("```"):
         content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
     if not content.startswith("{"):
-        start, end = content.find("{"), content.rfind("}")
-        if start != -1 and end != -1:
-            content = content[start:end + 1]
+        start = content.find("{")
+        if start != -1:
+            content = content[start:]
+    # модель иногда дублирует объект или возвращает саму схему —
+    # перебираем все JSON-объекты в ответе и берём первый похожий на предсказание
+    decoder = json.JSONDecoder()
+    pos = 0
+    while pos < len(content):
+        brace = content.find("{", pos)
+        if brace == -1:
+            break
+        try:
+            obj, end = decoder.raw_decode(content, brace)
+        except json.JSONDecodeError:
+            pos = brace + 1
+            continue
+        if isinstance(obj, dict) and "verdict" in obj and "instance_id" in obj:
+            return json.dumps(obj)
+        pos = end
     return content
 
 def call_endpoint(endpoint, keys, request, log_path):
@@ -139,6 +155,7 @@ def assess(args, keys, stem, instance_id, claim, results, draft=None):
             "json_schema": {"name": "prediction", "strict": True,
                             "schema": {**SCHEMA, "properties": properties}},
         },
+        "max_tokens": 4096,
     }
     content = call_endpoint(args.endpoint, keys, request, args.logs / f"{stem}-response.json")
     result = json.loads(extract_json(content))
@@ -151,7 +168,7 @@ def main():
     parser.add_argument("--input", type=Path, default=ROOT / "data/submission/inputs.jsonl")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--logs", type=Path, default=None)
-    parser.add_argument("--model", default=os.getenv("SCIAUDIT_MODEL") or "gemini-3.8-flash")
+    parser.add_argument("--model", default=os.getenv("SCIAUDIT_MODEL") or "gemini-3-flash-preview")
     parser.add_argument("--endpoint", default=os.getenv("SCIAUDIT_ENDPOINT")
                         or "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
     args = parser.parse_args()
