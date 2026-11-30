@@ -1,6 +1,6 @@
 # Draft section: CUB article (arxiv-2505.16518v3)
 
-Черновик раздела для `reports/report.md`. Метрики baseline/агента заполняются после прогонов (placeholders ниже). Стиль повторяет существующие разделы отчёта.
+Раздел для `reports/report.md`. Стиль повторяет существующие разделы отчёта.
 
 ---
 
@@ -27,30 +27,34 @@ As with the first article, all six claims in this set are `warranted`, so a cons
 
 ## Single-pass baseline (CUB)
 
-The CUB article text (~123k characters) exceeds the free-tier API context, so the baseline sends each claim with the top-20 BM25-scored blocks from the article (task rules allow documented retrieval). Retrieval uses the same BM25 scoring as the agent. The model is Gemini via an OpenAI-compatible endpoint; JSON answers are validated against the prediction schema and cited block IDs must exist.
+The CUB article text (~123k characters) exceeds the free-tier API context, so the baseline sends each claim with the top-20 BM25-scored blocks from the article (documented retrieval, same scoring as the agent). The model is Gemini through an OpenAI-compatible endpoint; the planned `gemini-3.8-flash` hit the free-tier daily request cap, so the reported run uses `gemini-3-flash-preview`. JSON answers are validated against the prediction schema and cited block IDs must exist.
 
 | Metric | Value |
 | --- | ---: |
-| Verdict agreement | TBD |
-| Evidence precision | TBD |
-| Evidence recall | TBD |
+| Verdict agreement | 6/6 (100%) |
+| Evidence precision | 8/10 (80.0%) |
+| Evidence recall | 8/10 (80.0%) |
 
-[Raw predictions](../data/submission/llm_raw_cub.jsonl) · [Logs](../logs/) · [Runner](../scripts/run_cub_baseline.py)
+Error analysis (see [corrections](../data/submission/llm_corrected_cub.jsonl)): cub_02 cited one extra block outside the reference set; cub_03 cited b097 instead of b043, the Pareto-frontier passage containing 100.0/60.32; cub_05 cited only b035 and missed the second supporting passage b066.
+
+[Raw predictions](../data/submission/llm_raw_cub.jsonl) · [Logs](../data/submission/llm_raw_cub/) · [Runner](../scripts/run_cub_baseline.py)
 
 ## Multi-step agent (CUB)
 
-The agent indexes all 111 CUB blocks with BM25, retrieves up to ten blocks for a draft, then up to six previously unseen blocks using the claim and draft rationale. A second call verifies the draft against both sets.
+The agent indexes all 111 CUB blocks with BM25, retrieves up to ten blocks for a draft, then up to six previously unseen blocks using the claim and draft rationale. A second call verifies the draft against both sets. It used the same endpoint and model as the baseline.
 
 | Method | Verdict agreement | Evidence precision | Evidence recall |
 | --- | ---: | ---: | ---: |
-| Single-pass baseline | TBD | TBD | TBD |
-| Multi-step agent | TBD | TBD | TBD |
+| Single-pass baseline | 6/6 (100%) | 8/10 (80.0%) | 8/10 (80.0%) |
+| Multi-step agent | 6/6 (100%) | 8/12 (66.7%) | 8/10 (80.0%) |
 
-[Raw predictions](../data/submission/agent_raw_cub.jsonl) · [Runner](../scripts/run_cub_agent.py)
+Error analysis (see [corrections](../data/submission/agent_corrected_cub.jsonl)): verification changed no draft verdict. The agent matched the baseline's evidence quality on five claims but cited two extra non-reference blocks for cub_02 (b012, b073) and two for cub_03 (b041, b097), lowering precision; on cub_03 the correct block b043 was retrieved in the verification search but not cited. On this article both methods reached full verdict agreement while the compact baseline produced the cleaner citation set.
+
+[Raw predictions](../data/submission/agent_raw_cub.jsonl) · [Logs](../data/submission/agent_raw_cub/) · [Runner](../scripts/run_cub_agent.py)
 
 ## Robustness (CUB)
 
-The paired test uses the six CUB claims. One variant per claim rewords the claim (paraphrase); the other keeps the wording and uses a copy of the article with different whitespace in prose, headings, and captions. The manifest is `data/robustness-cub/manifest.jsonl` (12 variants). Semantic equivalence of the paraphrases is pending independent confirmation.
+The paired test uses the six CUB claims. One variant per claim rewords the claim (paraphrase); the other keeps the wording and uses a copy of the article with different whitespace in prose, headings, and captions. The manifest is `data/robustness-cub/manifest.jsonl` (12 variants). Semantic equivalence of the paraphrases is pending independent confirmation. Runs pending.
 
 | Input | Unchanged verdict | Same evidence set |
 | --- | ---: | ---: |
