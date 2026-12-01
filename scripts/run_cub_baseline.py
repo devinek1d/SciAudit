@@ -29,6 +29,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import jsonschema
 from jsonschema import validate
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,7 +103,7 @@ def extract_json(content):
         if isinstance(obj, dict) and "verdict" in obj and "instance_id" in obj:
             return json.dumps(obj)
         pos = end
-    return content
+    raise ValueError("no prediction object in model response")
 
 def call_endpoint(endpoint, keys, request, log_path):
     """One request with key rotation and backoff; raises on daily-quota errors."""
@@ -176,8 +177,15 @@ def main():
         }
         content = call_endpoint(args.endpoint, keys, request,
                                 logs / f"{row['instance_id']}-response.json")
-        prediction = json.loads(extract_json(content))
-        validate(prediction, SCHEMA)
+        try:
+            prediction = json.loads(extract_json(content))
+            validate(prediction, SCHEMA)
+        except (ValueError, jsonschema.ValidationError):
+            # модель иногда возвращает эхо схемы вместо предсказания — один свежий вызов
+            content = call_endpoint(args.endpoint, keys, request,
+                                    logs / f"{row['instance_id']}-response-2.json")
+            prediction = json.loads(extract_json(content))
+            validate(prediction, SCHEMA)
         if prediction["instance_id"] != row["instance_id"]:
             raise ValueError(f"Wrong instance ID in response for {row['instance_id']}")
         unknown = set(prediction["predicted_eids"]) - {b["bid"] for b in paper_payload["blocks"]}

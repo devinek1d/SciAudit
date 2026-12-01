@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import jsonschema
 from jsonschema import validate
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,7 +96,7 @@ def extract_json(content):
         if isinstance(obj, dict) and "verdict" in obj and "instance_id" in obj:
             return json.dumps(obj)
         pos = end
-    return content
+    raise ValueError("no prediction object in model response")
 
 def call_endpoint(endpoint, keys, request, log_path):
     last_error = None
@@ -157,10 +158,15 @@ def assess(args, keys, stem, instance_id, claim, results, draft=None):
         },
         "max_tokens": 4096,
     }
-    content = call_endpoint(args.endpoint, keys, request, args.logs / f"{stem}-response.json")
-    result = json.loads(extract_json(content))
-    validate(result, {**SCHEMA, "properties": properties})
-    return result
+    for suffix in ("response.json", "response-2.json"):
+        content = call_endpoint(args.endpoint, keys, request, args.logs / f"{stem}-{suffix}")
+        try:
+            result = json.loads(extract_json(content))
+            validate(result, {**SCHEMA, "properties": properties})
+            return result
+        except (ValueError, jsonschema.ValidationError):
+            continue
+    raise RuntimeError(f"no valid prediction from model for {stem}")
 
 
 def main():
@@ -190,12 +196,14 @@ def main():
     pending = [row for row in inputs if row["instance_id"] not in done]
     print(f"CUB claims: {len(inputs)}, already done: {len(done)}, to run: {len(pending)}.")
 
-    search = None
+    indexes = {}  # индекс на версию статьи: оригинал и переформатированная — разные блоки
     for index, row in enumerate(pending, 1):
         paper = json.loads((ROOT / row["article_path"]).read_text(encoding="utf-8"))
         claim = row["claim"]["text"]
-        if search is None:
-            search = PaperSearch(paper["blocks"])
+        version = row["article_path"]
+        if version not in indexes:
+            indexes[version] = PaperSearch(paper["blocks"])
+        search = indexes[version]
         stem = row["instance_id"]
         primary = search.rank(claim, 10)
         draft = assess(args, keys, f"{stem}-draft", row["instance_id"], claim, primary)
