@@ -54,10 +54,14 @@ Error analysis (see [corrections](../data/submission/agent_corrected_cub.jsonl))
 
 ## Robustness (CUB)
 
-The paired test uses the six CUB claims. One variant per claim rewords the claim (paraphrase); the other keeps the wording and uses a copy of the article with different whitespace in prose, headings, and captions. The manifest is `data/robustness-cub/manifest.jsonl` (12 variants). Semantic equivalence of the paraphrases is pending independent confirmation. Runs pending.
+The paired test uses the six CUB claims. One variant per claim rewords the claim (paraphrase); the other keeps the wording and uses a copy of the article with different whitespace in prose, headings, and captions. The manifest is `data/robustness-cub/manifest.jsonl` (12 variants). Semantic equivalence of the paraphrases is pending independent confirmation. Both systems used the same model and retrieval settings as the main runs; originals are the main-run predictions.
 
-| Input | Unchanged verdict | Same evidence set |
-| --- | ---: | ---: |
-| Original | — | — |
-| Claim paraphrase | TBD | TBD |
-| Article formatting | TBD | TBD |
+| Input | Baseline: unchanged verdict | Baseline: same evidence | Agent: unchanged verdict | Agent: same evidence |
+| --- | ---: | ---: | ---: | ---: |
+| Original | — | — | — | — |
+| Claim paraphrase | 6/6 (100%) | 4/6 (66.7%) | 6/6 (100%) | 5/6 (83.3%) |
+| Article formatting | 6/6 (100%) | 5/6 (83.3%) | 6/6 (100%) | 4/6 (66.7%) |
+
+All 24 variant predictions returned `warranted`, so verdicts were fully stable under both transformations while agreeing with the manual reference. Citations shifted more than verdicts. For the baseline, paraphrasing changed the cited set twice (on cub_02 and cub_03 the paraphrases actually produced cleaner citation sets than the original run, dropping blocks outside the reference set). For the agent, formatting changed the set twice (cub_02 and cub_03); on cub_03 the paraphrase dropped the extra non-reference blocks b041 and b097, matching the reference set exactly. The agent cited the same evidence as the original on cub_02 paraphrase, where the baseline's set had changed. Both systems show the pattern the first article exhibited: stable verdicts coexist with moving citations.
+
+[Variant predictions (baseline)](../data/robustness-cub/baseline_raw.jsonl) · [Variant predictions (agent)](../data/robustness-cub/agent_raw.jsonl) · [Manifest](../data/robustness-cub/manifest.jsonl)
