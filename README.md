@@ -1,5 +1,7 @@
 # SciAudit
 
+[Описание и инструкции на русском](README-ru.md) · [Отчёт на русском](output/submission/SciAudit-report-ru.pdf) · [Презентация на русском](output/submission/SciAudit-defense-ru.pptx)
+
 This project compares a full-paper, single-pass language-model baseline with an agent that searches for evidence and verifies its initial judgment. The [report](reports/report.md) describes the claims, experiments, results, and limitations. The [contribution statement](reports/contributions.md) records my part of the project.
 
 The course submission files are the [PDF report](output/submission/SciAudit-report.pdf) and [PowerPoint presentation](output/submission/SciAudit-defense.pptx). The [submission checklist](reports/submission-checklist-ru.md) records the current status and the remaining participant actions.
