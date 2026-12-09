@@ -200,7 +200,11 @@ def main():
         return
 
     holdout = indexed(HOLDOUT / "inputs.jsonl")
-    development = indexed(SUBMISSION / "inputs.jsonl")
+    all_inputs = indexed(SUBMISSION / "inputs.jsonl")
+    development = {
+        case_id: row for case_id, row in all_inputs.items()
+        if row["paper_id"] == "pmlr-v235-alfarra24a"
+    }
     model = freeze["model"]
     baseline, baseline_invalid, baseline_malformed = audit_run(
         holdout, model, "holdout-baseline-01", HOLDOUT / "llm_raw.jsonl", False

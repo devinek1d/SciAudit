@@ -1,0 +1,200 @@
+{
+  "cub": {
+    "baseline": {
+      "original": {
+        "verdict_agreement": [
+          6,
+          6
+        ],
+        "evidence_precision": [
+          8,
+          10
+        ],
+        "evidence_recall": [
+          8,
+          10
+        ],
+        "verdict_counts": {
+          "warranted": 6
+        }
+      },
+      "robustness": {
+        "claim_paraphrase": {
+          "verdict_agreement": [
+            6,
+            6
+          ],
+          "evidence_precision": [
+            8,
+            8
+          ],
+          "evidence_recall": [
+            8,
+            10
+          ],
+          "verdict_counts": {
+            "warranted": 6
+          },
+          "unchanged_verdict": 6,
+          "same_evidence": 4
+        },
+        "article_format": {
+          "verdict_agreement": [
+            6,
+            6
+          ],
+          "evidence_precision": [
+            8,
+            9
+          ],
+          "evidence_recall": [
+            8,
+            10
+          ],
+          "verdict_counts": {
+            "warranted": 6
+          },
+          "unchanged_verdict": 6,
+          "same_evidence": 5
+        }
+      }
+    },
+    "agent": {
+      "original": {
+        "verdict_agreement": [
+          6,
+          6
+        ],
+        "evidence_precision": [
+          8,
+          12
+        ],
+        "evidence_recall": [
+          8,
+          10
+        ],
+        "verdict_counts": {
+          "warranted": 6
+        }
+      },
+      "robustness": {
+        "claim_paraphrase": {
+          "verdict_agreement": [
+            6,
+            6
+          ],
+          "evidence_precision": [
+            8,
+            10
+          ],
+          "evidence_recall": [
+            8,
+            10
+          ],
+          "verdict_counts": {
+            "warranted": 6
+          },
+          "unchanged_verdict": 6,
+          "same_evidence": 5
+        },
+        "article_format": {
+          "verdict_agreement": [
+            6,
+            6
+          ],
+          "evidence_precision": [
+            8,
+            10
+          ],
+          "evidence_recall": [
+            8,
+            10
+          ],
+          "verdict_counts": {
+            "warranted": 6
+          },
+          "unchanged_verdict": 6,
+          "same_evidence": 4
+        }
+      }
+    }
+  },
+  "verification_ablation": {
+    "alfarra": {
+      "draft": {
+        "verdict_agreement": [
+          0,
+          6
+        ],
+        "evidence_precision": [
+          4,
+          23
+        ],
+        "evidence_recall": [
+          4,
+          14
+        ],
+        "verdict_counts": {
+          "contradicted": 6
+        }
+      },
+      "final": {
+        "verdict_agreement": [
+          0,
+          6
+        ],
+        "evidence_precision": [
+          4,
+          23
+        ],
+        "evidence_recall": [
+          4,
+          14
+        ],
+        "verdict_counts": {
+          "contradicted": 6
+        }
+      },
+      "verdict_changes": 0,
+      "evidence_set_changes": 0
+    },
+    "cub": {
+      "draft": {
+        "verdict_agreement": [
+          6,
+          6
+        ],
+        "evidence_precision": [
+          8,
+          12
+        ],
+        "evidence_recall": [
+          8,
+          10
+        ],
+        "verdict_counts": {
+          "warranted": 6
+        }
+      },
+      "final": {
+        "verdict_agreement": [
+          6,
+          6
+        ],
+        "evidence_precision": [
+          8,
+          12
+        ],
+        "evidence_recall": [
+          8,
+          10
+        ],
+        "verdict_counts": {
+          "warranted": 6
+        }
+      },
+      "verdict_changes": 0,
+      "evidence_set_changes": 0
+    }
+  }
+}

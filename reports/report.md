@@ -1,112 +1,82 @@
-# SciAudit Report
+# SciAudit
 
-## Selected paper
+## Evidence retrieval and verdict accuracy
 
-Alfarra et al. (2024). *Evaluation of Test-Time Adaptation Under Computational Time Constraints*. Proceedings of the 41st International Conference on Machine Learning, PMLR 235, 976–991. [Publication record](https://proceedings.mlr.press/v235/alfarra24a.html)
+We compared a single model call with a two-stage evidence agent on scientific claims whose support can be checked in the source article. The local agent found more reference blocks on the Alfarra and ResNet sets, but its verdict agreement fell to zero. On CUB, the Gemini agent tied the baseline on verdict agreement and evidence recall while citing more blocks. This difference is visible only when verdicts and citations are scored separately.
 
-The study evaluates test-time adaptation methods under an online protocol that accounts for the time each method needs to adapt. The SciAudit identifier for this article is `pmlr-v235-alfarra24a`. Source locations use the PDF's internal page numbering (1–16).
+## Data and annotation
 
-## Claim selection
+| Set | Article | Claims | Reference status |
+| --- | --- | ---: | --- |
+| Development | Alfarra et al., *Evaluation of Test-Time Adaptation Under Computational Time Constraints*, ICML 2024 | 6 | Preliminary source-based labels |
+| Second team article | Hagström et al., *CUB: Benchmarking Context Utilisation Techniques for Language Models*, arXiv v3, 2026 | 6 | Author-recorded labels with a source audit. Peer sign-off pending |
+| Held out | He et al., *Deep Residual Learning for Image Recognition*, arXiv v1 | 6 | Preliminary source-based labels |
 
-I selected claims from the article and recorded the source location for each. The repeated comparison of fast and slow methods was consolidated into one claim. The stream-speed result for EATA was added as a separate claim.
+Claims are linked to full papers represented as blocks with a stable ID, location and text. The Alfarra article contains 459 blocks and CUB contains 111. Source locations and block-level checks for the 12 team claims are listed in the [cross-review worksheet](cross-review.md). All 18 reference verdicts are `warranted`. A constant predictor reaches full verdict agreement on these sets. Evidence recall and precision provide a separate test, and the sample does not support a reliable comparison across verdict classes.
 
-| ID | Claim | Type | Source location |
-| --- | --- | --- | --- |
-| alfarra_01 | In the episodic online ImageNet-C evaluation, the faster SHOT method achieves a lower average error rate than SAR. | `experimental_comparison` | Page 1, Abstract |
-| alfarra_02 | In the offline episodic ImageNet-C evaluation, average error is 68.5% for AdaBN and 56.2% for SAR. | `numerical_performance` | Page 1, Figure 1 caption |
-| alfarra_03 | Test-time adaptation can use unlabeled test inputs and a proxy objective to adapt a pretrained model at inference time. | `method_definition` | Page 1, Section 1, Introduction |
-| alfarra_04 | The computational overhead of test-time adaptation can reduce a method’s processing speed relative to the input stream. | `computational_efficiency` | Pages 1–2, Section 1, Introduction |
-| alfarra_05 | Under the proposed online protocol, slower methods adapt on fewer incoming batches, while batches skipped for adaptation still receive predictions. | `protocol_mechanism` | Page 2, Section 1, Introduction |
-| alfarra_06 | In the episodic ImageNet-C experiment, EATA has the lowest mean error among the five methods at every tested stream speed. | `experimental_comparison` | Page 8, Section 4.3, Stream Speed Analysis |
+The six Alfarra claims and the CUB author labels are preserved in their original files. The CUB label and correction files use a prediction-shaped format. The supplied human-annotation schema also requires annotator metadata and measured time. The source audit uses its own file so readers can distinguish it from signed peer review and final annotations. [Inputs](../data/submission/inputs.jsonl) · [Source audit](../data/review/source_audit.jsonl)
 
-The six records are in [inputs.jsonl](../data/submission/inputs.jsonl).
+## Methods
 
-## Evidence review
+For Alfarra and ResNet, both methods use local Qwen3.5-0.8B Q4_K_M under llama.cpp. The single-pass baseline receives the full structured article. The agent searches the full block index with BM25 and sends up to ten blocks to a first model call. It searches again using the claim and draft rationale, adds up to six unseen blocks and asks the model to verify its draft. The local prompts, model and retrieval settings were fixed before testing on the held-out ResNet article.
 
-The table records the evidence blocks, verdicts, and rationales for the six claims above.
+For CUB, the baseline and agent both use Gemini `gemini-3-flash-preview`. The CUB baseline sends the top 20 BM25 blocks to one call to stay within the context budget used for the run. The agent uses the two-stage retrieval workflow. This is a separate comparison with a different model and context policy. The results are reported per article.
 
-| ID | Verdict | Evidence block IDs | Rationale |
-| --- | --- | --- | --- |
-| alfarra_01 | warranted | `p05-b001-table`, `p07-b002` | Table 2 reports 59.1% for SHOT and 63.4% for SAR online. The offline comparison goes the other way (59.9% versus 56.2%). |
-| alfarra_02 | warranted | `p01-b027`, `p05-b001-table` | Figure 1 and Table 2 give those values for the two methods, a difference of 12.3 percentage points. |
-| alfarra_03 | warranted | `p01-b029`, `p05-b013` | The introduction describes adaptation from unlabeled inputs. Section 4 gives entropy minimization and mutual-information maximization as examples of proxy objectives. |
-| alfarra_04 | warranted | `p04-b014`, `p04-b009-table` | The protocol measures processing speed relative to the stream. Table 1 reports average relative adaptation intervals of 1 for AdaBN, 3 for TENT, and 12 for TTAC-NQ. |
-| alfarra_05 | warranted | `p03-b007`, `p04-b007`, `p04-b008`, `p04-b012` | The update occurs at the interval set by relative adaptation speed. Between update steps the available model still predicts. |
-| alfarra_06 | warranted | `p07-b016`, `p08-b007` | The EATA curve in Figure 4 is below the other four mean curves at all five speed settings (1/16, 1/8, 1/4, 1/2, and 1). |
+The verdict metric counts exact agreement with the recorded reference label. Evidence precision is the number of matching claim–block pairs divided by all cited pairs. Evidence recall divides the same numerator by all reference pairs. Both are pooled over the six claims in each article. A correct alternate block can fall outside the reference set, so we also inspect individual examples. [Local runners](../scripts/run_baseline.md) · [CUB runners and logs](cub-report-section.md)
 
-## Evaluation limitation
+## Experimental results
 
-All six claims in the current set have the `warranted` verdict. A system that always predicts this label would score 6/6 on verdict agreement. Evidence retrieval should therefore be evaluated separately, and this set cannot establish how well a system recognizes the other verdict classes.
+| Article | Method | Verdict agreement | Evidence precision | Evidence recall |
+| --- | --- | ---: | ---: | ---: |
+| Alfarra | Baseline | 2/6 | 1/24 | 1/14 |
+| Alfarra | Agent | 0/6 | 4/23 | 4/14 |
+| CUB | Baseline | 6/6 | 8/10 | 8/10 |
+| CUB | Agent | 6/6 | 8/12 | 8/10 |
+| ResNet held out | Baseline | 6/6 | 0/24 | 0/10 |
+| ResNet held out | Agent | 0/6 | 4/20 | 4/10 |
 
-## Single-pass baseline
+On ResNet, llama.cpp recorded 194.08 seconds of prompt processing and generation for the baseline and 75.41 seconds across both calls of the agent. These totals include cache effects and exclude human review. Human review time remains unrecorded.
 
-The completed baseline uses Qwen3.5-0.8B Q4_K_M locally with llama.cpp build b12722. Each of the six requests contains one claim and the full structured paper. JSON-schema decoding limits each response to four evidence block IDs. The initial attempt was stopped after its first response hit the generation limit while listing evidence IDs.
+### Second-pass comparison
 
-All six predictions in the completed run passed the submission schema and cited existing block IDs. Against the preliminary verdicts in this report, the model agreed on 2 of 6 claims. It returned two `warranted`, three `contradicted`, and one `insufficient` verdict. These counts measure preliminary verdict agreement. Evidence relevance and human corrections are pending.
+The saved drafts let us evaluate stopping after the first agent call. On both Alfarra and CUB, verification changed zero verdicts and zero cited block sets out of six. Evidence recall stayed at 4/14 for Alfarra and 8/10 for CUB. The second pass nevertheless supplied a wider candidate set and could revise its explanation. This comparison uses the same saved drafts and requires no new calls.
 
-[Raw predictions](../data/submission/llm_raw.jsonl) · [Request and response logs](../logs/baseline-local-02/) · [Reproduction instructions](../scripts/run_baseline.md)
+### Where the methods failed
 
-## Multi-step agent
+| Claim | What the article says | What the run did |
+| --- | --- | --- |
+| `alfarra_01` | Table 2 puts online SHOT at 59.1% mean error and SAR at 63.4%. | The agent found the caption but missed the data block `p05-b001-table`. Both methods returned `contradicted`. This is a retrieval failure. |
+| `alfarra_06` | Figure 4 and Section 4.3 put EATA first at all five tested speeds. | The agent cited the relevant blocks `p07-b016` and `p08-b007`, then assigned `contradicted` despite explaining the result correctly. This is a verdict failure. |
+| `cub_03` | Table 3 gives the Qwen 32B-I Multi-agent pair 100.0 robustness and 60.32 faithfulness. | The agent retrieved `b043` in the verification stage and omitted it from the final citations. It cited extra blocks and gave the correct verdict. |
+| `resnet_03` | Table 2 compares 28.54% with 27.94% top-1 validation error for 34 and 18 plain layers. | The baseline agreed with the verdict but discussed training error. The agent found a relevant paragraph and still assigned `contradicted`. |
 
-The agent used the same local Qwen model and six claims. It indexed all 459 article blocks with BM25, retrieved up to ten blocks for a draft, then retrieved up to six previously unseen blocks using the claim and draft rationale. A second model call checked the draft against both sets. The six saved predictions match the unedited verification responses and passed schema and block-ID validation.
-
-| Method | Verdict agreement | Evidence precision | Evidence recall |
-| --- | ---: | ---: | ---: |
-| Single-pass baseline | 2/6 (33.3%) | 1/24 (4.2%) | 1/14 (7.1%) |
-| Multi-step agent | 0/6 (0.0%) | 4/23 (17.4%) | 4/14 (28.6%) |
-
-Agreement uses the preliminary verdicts above. Evidence precision and recall pool exact claim–block matches across the six claims and use the 14 block references listed above as the reference set. Other relevant blocks may exist. The agent retrieved six of those references as candidates and cited four. It predicted `contradicted` for all six claims, and verification changed none of the draft verdicts. These are exploratory results on one article.
-
-### Error analysis
-
-- **alfarra_01, retrieval.** Both methods missed the Table 2 data block. The agent retrieved its caption, but neither search returned the rows comparing SHOT and SAR. Both methods predicted `contradicted`, although Table 2 shows SHOT at 59.1% and SAR at 63.4% online.
-- **alfarra_05, verdict and evidence selection.** The baseline and agent both predicted `contradicted`. The agent cited the Figure 2 caption but omitted the protocol rules describing the separate update and prediction steps. Its rationale applied the assumptions of the current protocol to a claim about the proposed one.
-- **alfarra_06, verdict.** The baseline predicted `warranted` but missed both reference blocks. The agent cited both Figure 4 and the authors’ conclusion. Its rationale repeated that EATA had the lowest error across stream speeds and then called the claim contradicted.
-
-[Agent predictions](../data/submission/agent_raw.jsonl) · [Search and model logs](../logs/agent-local-01/) · [Reproduction instructions](../scripts/run_baseline.md)
-
-## Prediction review
-
-The [review worksheet](prediction-review.md) records proposed corrections for all twelve predictions. It preserves the raw outputs and leaves reviewer decisions and measured time open. The exact-ID metrics above use the listed reference IDs. For example, the agent cited a relevant MEMO example for the proxy-objective claim and a paragraph specifying the five stream speeds for the EATA claim. These citations illustrate why exact reference overlap and qualitative relevance should be reported separately.
-
-## Held-out evaluation
-
-I use the six claims I previously selected from *Deep Residual Learning for Image Recognition* as the held-out set. The article was prepared earlier, while the baseline and agent prompts and retrieval settings were developed using the Alfarra et al. article. The held-out run uses the unchanged baseline and agent code and the same Qwen model. The [holdout freeze manifest](../data/holdout/freeze-before-cache-fix.json) records the code, inputs, reference files, model settings, and hashes. [ResNet article](https://arxiv.org/abs/1512.03385v1)
-
-| Method | Verdict agreement | Evidence precision | Evidence recall | Model time |
-| --- | ---: | ---: | ---: | ---: |
-| Single-pass baseline | 6/6 (100%) | 0/24 (0%) | 0/10 (0%) | 194.08 s |
-| Multi-step agent | 0/6 (0%) | 4/20 (20%) | 4/10 (40%) | 75.41 s |
-
-These metrics use the ten preliminary claim–block references. Model time sums prompt processing and generation measured by llama.cpp, including both agent calls. The totals reflect the prompt cache and exclude Python overhead and human review. Review time has yet to be measured.
-
-The held-out result shows why I report verdict and evidence scores separately. The baseline agreed with all six verdicts while missing every exact reference ID. For `resnet_03`, it also discussed training error when the claim concerned validation error. For `resnet_05`, the agent cited the paragraph with the FLOP comparison and then called it contradicted. The three FLOP counts in that paragraph support the claim. All six preliminary labels in this set are `warranted`, which limits what the verdict score can show.
-
-[Held-out baseline answers](../data/holdout/llm_raw.jsonl) · [Held-out agent answers](../data/holdout/agent_raw.jsonl) · [Preliminary references](../data/holdout/preliminary_references.jsonl)
+The Alfarra worksheet proposes four verdict changes for the baseline and six for the agent, with citation changes in all six responses for each method. The CUB author saved corrections to three evidence sets per method and made zero verdict changes. These records are at different stages of review. [Alfarra proposals](prediction-review.md) · [CUB baseline corrections](../data/submission/llm_corrected_cub.jsonl) · [CUB agent corrections](../data/submission/agent_corrected_cub.jsonl)
 
 ## Robustness
 
-The paired test uses eight existing claims, six from Alfarra et al. and two from ResNet. One variant for each claim changes the wording while keeping the experimental conditions and comparison. The other uses the original wording and a copy of the full article with different whitespace in prose, headings, and captions. The tables retain their exact alignment. An automated check confirms that every block retains its ID, metadata, and text tokens in the formatting variants. The [manifest](../data/robustness/manifest.jsonl) links each variant to its original. Independent confirmation of the paraphrases is pending.
+The Qwen run uses eight original claims and 16 variants across Alfarra and ResNet. The CUB run uses six original claims and 12 variants for each method. Every claim has one paraphrase and one whitespace-only article variant. The formatting check preserves IDs, text tokens and complete table blocks. Independent confirmation of the paraphrases remains open.
 
-The [first robustness attempt](../logs/robustness-agent-01/) exposed a cache bug. The original and reformatted articles shared a paper ID, so the reformatted inputs retrieved original blocks. The agent now indexes each distinct article version separately. I report the rerun of all eight originals and 16 variants using the corrected version and identical model settings. The [rerun freeze manifest](../data/holdout/freeze.json) records this code revision. The checks compare the retrieved text in each request with the block in its specified article.
+| Run | Variant | Unchanged verdict | Identical citation set | Agreement with reference |
+| --- | --- | ---: | ---: | ---: |
+| Qwen agent | Paraphrase | 8/8 | 1/8 | 0/8 |
+| Qwen agent | Formatting | 8/8 | 5/8 | 0/8 |
+| CUB baseline | Paraphrase | 6/6 | 4/6 | 6/6 |
+| CUB baseline | Formatting | 6/6 | 5/6 | 6/6 |
+| CUB agent | Paraphrase | 6/6 | 5/6 | 6/6 |
+| CUB agent | Formatting | 6/6 | 4/6 | 6/6 |
 
-A verdict is stable if it stays the same, even when it disagrees with the preliminary reference. Evidence stability requires exactly the same set of cited IDs. Variant identifiers also change, so an observed difference may reflect the identifier as well as wording or whitespace. The reported rerun uses one response per input.
+For `alfarra_03`, paraphrasing led the agent to cite the introductory definition it had missed. Its verdict stayed `contradicted`. For `alfarra_05`, formatting replaced a figure-caption citation with a paragraph that explicitly describes fewer adaptation steps. The wrong verdict also persisted. For `cub_03`, the agent's paraphrase dropped the extra citations, leaving the two reference blocks. The inputs have distinct variant IDs, so a change can reflect the identifier as well as wording or whitespace.
 
-| Input | Verdict agreement with reference | Unchanged verdict | Same evidence set | Evidence recall |
-| --- | ---: | ---: | ---: | ---: |
-| Original | 0/8 (0%) | — | — | 6/17 (35.3%) |
-| Claim paraphrase | 0/8 (0%) | 8/8 (100%) | 1/8 (12.5%) | 5/17 (29.4%) |
-| Article formatting | 0/8 (0%) | 8/8 (100%) | 5/8 (62.5%) | 6/17 (35.3%) |
+A cache bug in the first Qwen robustness run reused original blocks when a formatted article shared their paper ID. We fixed the cache key and reran all eight originals and all 16 variants. Verification now checks the actual retrieved blocks against the article version at the recorded path. [Alfarra and ResNet detail](alfarra-report-section.md) · [CUB detail](cub-report-section.md)
 
-All 24 inputs received `contradicted`. The verdicts therefore stayed consistent while disagreeing with every preliminary reference. Paraphrasing changed the evidence set more often than formatting did on these eight claims. Formatting preserved the aggregate recall, even though it changed the cited set in three cases.
+## Reproducibility and review status
 
-### Paired examples
+The repository includes both runners, the frozen inputs, the saved model outputs and the code that recomputes these tables. It also records the source audit separately from peer review. Independent reviewer decisions, human review times and reconciled `final_annotations.jsonl` are pending. With the current reference sets, the second pass does not improve the observed verdict or exact-citation metrics.
 
-- **Paraphrase, `alfarra_03`.** The claim says a pretrained model can adapt at inference using unlabeled inputs and a proxy objective. The original answer cited `p03-b009`, `p03-b007`, `p01-b004`, and `p02-b008`, and framed its objection around stream speed. The paraphrase cited the introductory definition `p01-b029` along with `p03-b009` and `p02-b008`. It kept the `contradicted` verdict and shifted its objection to the computational cost of some methods. Section 4 and the introductory definition support the claim. Cost and the use of unlabeled inputs can both be true.
-- **Article formatting, `alfarra_05`.** The claim concerns the proposed online protocol, where some batches skip adaptation and still receive predictions. The original answer cited the Figure 2 caption `p03-b007`. The formatting variant replaced that citation with `p04-b012`, which explicitly discusses why slower methods get fewer adaptation steps, and kept the other three citations. Both versions returned `contradicted` while appealing to assumptions of the current protocol. The protocol rule on p. 4 explains how the available model still predicts between updates.
+[Code and reproducibility instructions](../README.md) · [Local metrics](evaluation_results.json) · [CUB and stage metrics](team_metrics.json) · [Individual contributions](contributions.md)
 
-## Conclusion
+### Sources
 
-On both articles, the agent cited more exact reference blocks than the single-pass baseline. Its verdict agreement was lower on both and its second pass preserved the wrong verdict in all six development cases. The robustness test showed that an unchanged verdict can coexist with changing citations and reasoning. These results apply to this model, these two articles, and this small set of claims.
-
-The reference annotations remain preliminary pending independent review. Paraphrase confirmation, final corrections, and measured human review times are still open. The [reproduction guide](../README.md) explains how to rerun the experiments and recalculate the tables. [Machine-readable metrics](evaluation_results.json) · [Contribution statement](contributions.md)
+- Alfarra et al. (2024). *Evaluation of Test-Time Adaptation Under Computational Time Constraints*. [PMLR 235](https://proceedings.mlr.press/v235/alfarra24a.html)
+- Hagström et al. (2026). *CUB: Benchmarking Context Utilisation Techniques for Language Models*. [arXiv v3](https://arxiv.org/abs/2505.16518v3)
+- He et al. (2015). *Deep Residual Learning for Image Recognition*. [arXiv v1](https://arxiv.org/abs/1512.03385v1)

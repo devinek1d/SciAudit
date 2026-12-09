@@ -26,6 +26,7 @@ import re
 import time
 from collections import Counter
 from pathlib import Path
+from cub_paths import article_path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -161,7 +162,7 @@ def main():
     print(f"CUB claims: {len(inputs)}, already done: {len(done)}, to run: {len(pending)}.")
 
     for index, row in enumerate(pending, 1):
-        paper = json.loads((ROOT / row["article_path"]).read_text(encoding="utf-8"))
+        paper = json.loads(article_path(ROOT, row["article_path"]).read_text(encoding="utf-8"))
         blocks = PaperSearch(paper["blocks"]).rank(row["claim"]["text"], TOP_N)
         keep = {block["bid"] for block in blocks}
         paper_payload = {**paper, "blocks": [b for b in paper["blocks"] if b["bid"] in keep]}

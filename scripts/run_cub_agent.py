@@ -25,6 +25,7 @@ from urllib.request import Request, urlopen
 
 import jsonschema
 from jsonschema import validate
+from cub_paths import article_path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schemas/prediction.schema.json").read_text(encoding="utf-8"))
@@ -198,7 +199,7 @@ def main():
 
     indexes = {}  # индекс на версию статьи: оригинал и переформатированная — разные блоки
     for index, row in enumerate(pending, 1):
-        paper = json.loads((ROOT / row["article_path"]).read_text(encoding="utf-8"))
+        paper = json.loads(article_path(ROOT, row["article_path"]).read_text(encoding="utf-8"))
         claim = row["claim"]["text"]
         version = row["article_path"]
         if version not in indexes:

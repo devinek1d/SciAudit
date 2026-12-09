@@ -8,10 +8,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 REQUIRED = [
     "README.md", "requirements.txt", "run.py", "run_agent.py",
     "output/pdf/alfarra24a.pdf", "output/pdf/1512.03385v1.pdf",
+    "output/pdf/cub_paper.pdf",
     "data/submission/inputs.jsonl", "data/submission/llm_raw.jsonl",
     "data/submission/agent_raw.jsonl", "data/holdout/agent_raw.jsonl", "data/holdout/llm_raw.jsonl",
     "data/robustness/original_agent_raw.jsonl", "data/robustness/agent_raw.jsonl", "reports/report.md",
-    "reports/contributions.md", "reports/evaluation_results.json",
+    "reports/contributions.md", "reports/evaluation_results.json", "reports/team_metrics.json",
+    "output/submission/SciAudit-report.pdf", "output/submission/SciAudit-defense.pptx",
 ]
 DIRECTORIES = [
     "scripts", "schemas", "data", "reports", "archive/resnet",

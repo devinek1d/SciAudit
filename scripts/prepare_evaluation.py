@@ -54,7 +54,8 @@ def references(inputs, evidence):
 
 
 def main():
-    development = records(SUBMISSION / "inputs.jsonl")
+    development = [row for row in records(SUBMISSION / "inputs.jsonl")
+                   if row["paper_id"] == "pmlr-v235-alfarra24a"]
     holdout = records(Path("archive/resnet/inputs.jsonl"))
     jsonl(HOLDOUT / "inputs.jsonl", holdout)
     jsonl(HOLDOUT / "preliminary_references.jsonl", references(holdout, HOLDOUT_EVIDENCE))
