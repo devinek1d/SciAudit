@@ -39,7 +39,7 @@ REQUIRED = [
     "data/review/cub_danis_cross_review.jsonl",
     "data/review/cub_teammate_model_corrections.json",
     "data/review/cub_teammate_original_manual.json",
-    "data/review/tta_student_manual_attestation.json",
+    "data/review/tta_student_manual_attestation.json", "data/review/tta_teammate_cross_review_time.json",
     "data/submission/human_time_summary.json",
     "scripts/prepare_alfarra.py", "scripts/run_cub_agent.py", "scripts/run_cub_baseline.py",
     "scripts/cub_paths.py", "scripts/validate.py", "scripts/check_submission.py", "scripts/score.py",

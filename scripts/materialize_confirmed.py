@@ -19,7 +19,7 @@ assert tta['rows_match_original_according_to_student']
 cub=read(review/'cub_teammate_original_manual.json')
 def account(identifier):
     return 'devinek1d' if identifier.startswith('alfarra_') else 'qwxlyx'
-manual_timing=tta.get('original_manual_human_minutes_by_claim',{})
+manual_timing={**tta.get('original_manual_human_minutes_by_claim',{}),**(cub.get('per_claim_minutes') or {})}
 manual=[annotation(r,'manual',account(r['instance_id']),minutes=manual_timing.get(r['instance_id'])) for r in tta['annotations']+cub['annotations']]
 write('manual.jsonl',manual)
 t_corr=jsonl(review/'tta_student_model_corrections.jsonl')
@@ -42,18 +42,23 @@ for method,dest in [('baseline','llm_corrected'),('agent','agent_corrected')]:
     write(dest+'.jsonl',records)
 agreed=read(root/'reports/agreed-results.json')['final_annotations']
 cub_review={r['instance_id']:r['minutes'] for r in jsonl(review/'cub_danis_cross_review.jsonl')}
+tta_review=read(review/'tta_teammate_cross_review_time.json')['minutes_by_claim']
+peer_minutes={**cub_review,**tta_review}
 final=[annotation(r,'final',r['annotator_id'],r['reviewer_id'],status=r['review_status'],
-    minutes=cub_review.get(r['instance_id'])) for r in agreed]
+    minutes=peer_minutes.get(r['instance_id'])) for r in agreed]
 write('final_annotations.jsonl',final)
 times={
     'tta_original_manual_minutes':tta['original_manual_human_minutes'],
-    'tta_original_manual_by_claim_minutes':manual_timing,
+    'tta_original_manual_by_claim_minutes':tta.get('original_manual_human_minutes_by_claim',{}),
+    'cub_original_manual_by_claim_minutes':cub.get('per_claim_minutes'),
     'cub_original_manual_total_minutes':cub['total_human_minutes'],
     'tta_both_model_methods_by_claim':{r['instance_id']:r['minutes'] for r in t_corr},
     'cub_both_model_methods_total_minutes':c_corr['total_human_minutes'],
+    'cub_both_model_methods_by_claim':c_corr.get('per_claim_minutes'),
     'tta_later_source_verification_total_minutes':sum(r['human_minutes'] for r in jsonl(review/'tta_student_review.jsonl') if r['human_minutes'] is not None) or None,
     'cub_cross_review_by_claim_minutes':cub_review,
-    'notes':['null: отдельный замер для этой строки не предоставлен','В final_annotations время CUB относится к перекрёстной сверке Даниса.',
+    'tta_teammate_cross_review_by_claim_minutes':tta_review,
+    'notes':['null: отдельный замер для этой строки не предоставлен','В final_annotations указано время перекрёстных проверок: Даниса по CUB и напарника по TTA.',
              'Время двух методов не разбито: суммы не годятся для сравнения трудозатрат LLM и агента.']
 }
 (sub/'human_time_summary.json').write_text(json.dumps(times,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
