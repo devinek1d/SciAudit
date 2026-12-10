@@ -1,6 +1,6 @@
 # Contribution statement
 
-I selected the Alfarra et al. paper and identified candidate claims in the introduction, Figure 1, and the description of the online protocol. I also selected the original ResNet claim passages. The Alfarra part includes the structured full paper, single-pass and BM25 agent runs, the ResNet holdout, and the Qwen robustness tests.
+I selected the Alfarra et al. paper and identified candidate claims in the introduction, Figure 1, and the description of the online protocol. The Alfarra part includes the structured full paper, single-pass and BM25 agent runs, the Qwen robustness tests, and the second-pass comparison.
 
 The [main report](report.md), [run instructions](../scripts/run_baseline.md), and [raw results](../data/submission/) document the project implementation and experiments. The source checks, proposed corrections, and independent participant sign-off have separate records. [Cross-review worksheet](cross-review.md)
 

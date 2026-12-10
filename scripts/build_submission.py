@@ -13,7 +13,6 @@ REQUIRED = [
     "data/submission/agent_raw.jsonl", "data/holdout/agent_raw.jsonl", "data/holdout/llm_raw.jsonl",
     "data/robustness/original_agent_raw.jsonl", "data/robustness/agent_raw.jsonl", "reports/report.md",
     "reports/contributions.md", "reports/evaluation_results.json", "reports/team_metrics.json",
-    "output/submission/SciAudit-report.pdf", "output/submission/SciAudit-defense.pptx",
     "output/submission/SciAudit-report-ru.pdf", "output/submission/SciAudit-defense-ru.pptx",
 ]
 DIRECTORIES = [
