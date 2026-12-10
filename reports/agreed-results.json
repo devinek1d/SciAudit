@@ -1,0 +1,562 @@
+{
+  "status": "team_agreement_confirmed; submission_schema_not_yet_complete",
+  "provenance": "Данис передал два раздельных подтверждения команды. Помощник оформил файлы и пересчитал сохранённые ответы; индивидуальная ручная работа не приписывается помощнику.",
+  "final_annotations": [
+    {
+      "instance_id": "alfarra_01",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p05-b001-table",
+        "p12-b003"
+      ],
+      "annotator_id": "devinek1d",
+      "reviewer_id": "qwxlyx",
+      "review_status": "agreed",
+      "rationale": "В таблице 2 средняя ошибка SHOT при эпизодической онлайн-оценке ImageNet-C составляет 59,1%, у SAR — 63,4%. В приложении средний интервал адаптации C(g) равен 3 для SHOT и 8 для SAR, что подтверждает преимущество SHOT по скорости адаптации."
+    },
+    {
+      "instance_id": "alfarra_02",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p01-b027",
+        "p05-b001-table"
+      ],
+      "annotator_id": "devinek1d",
+      "reviewer_id": "qwxlyx",
+      "review_status": "resolved",
+      "rationale": "Подпись к рисунку 1 прямо указывает среднюю ошибку AdaBN 68,5% и SAR 56,2% при офлайн-оценке. В таблице 2 для SAR в офлайн-строке тоже 56,2%; для AdaBN средняя ошибка в указанной строке — 68,5%."
+    },
+    {
+      "instance_id": "alfarra_03",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p01-b029"
+      ],
+      "annotator_id": "devinek1d",
+      "reviewer_id": "qwxlyx",
+      "review_status": "agreed",
+      "rationale": "Во введении авторы описывают TTA как адаптацию предобученной нейронной сети во время тестирования с использованием неразмеченных входных данных и вспомогательной задачи."
+    },
+    {
+      "instance_id": "alfarra_04",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p01-b030",
+        "p02-b001"
+      ],
+      "annotator_id": "devinek1d",
+      "reviewer_id": "qwxlyx",
+      "review_status": "agreed",
+      "rationale": "Дополнительные вычислительные затраты TTA снижают скорость инференса. Входной поток продолжается независимо от скорости метода, поэтому занятый метод может пропускать поступающие данные для адаптации."
+    },
+    {
+      "instance_id": "alfarra_05",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p03-b007"
+      ],
+      "annotator_id": "devinek1d",
+      "reviewer_id": "qwxlyx",
+      "review_status": "agreed",
+      "rationale": "Подпись к рисунку 2 говорит, что медленные методы адаптируются на меньшей части входного потока. Для остальных данных прогнозы формируются без дополнительной адаптации последней адаптированной версией модели."
+    },
+    {
+      "instance_id": "alfarra_06",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p07-b016",
+        "p07-b020",
+        "p08-b007"
+      ],
+      "annotator_id": "devinek1d",
+      "reviewer_id": "qwxlyx",
+      "review_status": "agreed",
+      "rationale": "В разделе 4.3 сравнивают пять методов при пяти относительных скоростях потока: 1/16, 1/8, 1/4, 1/2 и 1. На рисунке 4 у EATA наименьшая средняя ошибка при каждой скорости, что подтверждает текст результатов на странице 8."
+    },
+    {
+      "instance_id": "cub_01",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b013"
+      ],
+      "annotator_id": "qwxlyx",
+      "reviewer_id": "devinek1d",
+      "review_status": "agreed",
+      "rationale": "Таблица 1 приводит размер тестовой части и распределение типов контекста."
+    },
+    {
+      "instance_id": "cub_02",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b079",
+        "b080"
+      ],
+      "annotator_id": "qwxlyx",
+      "reviewer_id": "devinek1d",
+      "review_status": "agreed",
+      "rationale": "Таблица 19 приводит значения, а текст указывает на максимум у Pythia и минимум у GPT-2 XL."
+    },
+    {
+      "instance_id": "cub_03",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b042"
+      ],
+      "annotator_id": "qwxlyx",
+      "reviewer_id": "devinek1d",
+      "review_status": "resolved",
+      "rationale": "Таблица 3 сама подтверждает точную пару для CounterFact: Qwen 32B Instruct и Multi-agent, robustness 100,0, faithfulness 60,32. Блок b043 даёт общий контекст, но для этого числа не нужен."
+    },
+    {
+      "instance_id": "cub_04",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b028",
+        "b047",
+        "b048"
+      ],
+      "annotator_id": "qwxlyx",
+      "reviewer_id": "devinek1d",
+      "review_status": "resolved",
+      "rationale": "В таблице 4 максимум указан для PH3 +memory на конфликтных контекстах DRUID (ρ = 0,77). Добавлен b028, чтобы явно ограничить анализ связи с instruction tuning семейством моделей Qwen."
+    },
+    {
+      "instance_id": "cub_05",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b035",
+        "b066"
+      ],
+      "annotator_id": "qwxlyx",
+      "reviewer_id": "devinek1d",
+      "review_status": "agreed",
+      "rationale": "В разделе анализа авторы прямо описывают закономерность для CounterFact; таблица 6 служит дополнительным источником."
+    },
+    {
+      "instance_id": "cub_06",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b110"
+      ],
+      "annotator_id": "qwxlyx",
+      "reviewer_id": "devinek1d",
+      "review_status": "agreed",
+      "rationale": "Раздел о вычислительных ресурсах приводит общий бюджет и расходы на API-модели."
+    }
+  ],
+  "raw_model_metrics": {
+    "llm": {
+      "pmlr-v235-alfarra24a": {
+        "verdict_accuracy": [
+          2,
+          6
+        ],
+        "evidence_precision": [
+          1,
+          24
+        ],
+        "evidence_recall": [
+          1,
+          11
+        ]
+      },
+      "arxiv-2505.16518v3": {
+        "verdict_accuracy": [
+          6,
+          6
+        ],
+        "evidence_precision": [
+          8,
+          10
+        ],
+        "evidence_recall": [
+          8,
+          10
+        ]
+      }
+    },
+    "agent": {
+      "pmlr-v235-alfarra24a": {
+        "verdict_accuracy": [
+          0,
+          6
+        ],
+        "evidence_precision": [
+          5,
+          23
+        ],
+        "evidence_recall": [
+          5,
+          11
+        ]
+      },
+      "arxiv-2505.16518v3": {
+        "verdict_accuracy": [
+          6,
+          6
+        ],
+        "evidence_precision": [
+          8,
+          12
+        ],
+        "evidence_recall": [
+          8,
+          10
+        ]
+      }
+    }
+  },
+  "robustness": {
+    "selected_ids": [
+      "alfarra_01",
+      "alfarra_02",
+      "alfarra_03",
+      "alfarra_04",
+      "cub_01",
+      "cub_02",
+      "cub_03",
+      "cub_04"
+    ],
+    "human_paraphrase_checks": [
+      {
+        "instance_id": "alfarra_01_paraphrase",
+        "checked_by": "qwxlyx"
+      },
+      {
+        "instance_id": "alfarra_02_paraphrase",
+        "checked_by": "qwxlyx"
+      },
+      {
+        "instance_id": "alfarra_03_paraphrase",
+        "checked_by": "qwxlyx"
+      },
+      {
+        "instance_id": "alfarra_04_paraphrase",
+        "checked_by": "qwxlyx"
+      },
+      {
+        "instance_id": "cub_01_paraphrase",
+        "checked_by": "devinek1d"
+      },
+      {
+        "instance_id": "cub_02_paraphrase",
+        "checked_by": "devinek1d"
+      },
+      {
+        "instance_id": "cub_03_paraphrase",
+        "checked_by": "devinek1d"
+      },
+      {
+        "instance_id": "cub_04_paraphrase",
+        "checked_by": "devinek1d"
+      }
+    ],
+    "article_format_automated_check": {
+      "method": "Идентичные блоки по порядку, ID и тексту после нормализации пробелов",
+      "Alfarra": [
+        459,
+        459
+      ],
+      "CUB": [
+        111,
+        111
+      ]
+    },
+    "claim_paraphrase": {
+      "unchanged_verdict": [
+        8,
+        8
+      ],
+      "same_evidence_set": [
+        4,
+        8
+      ],
+      "original_accuracy": [
+        4,
+        8
+      ],
+      "variant_accuracy": [
+        4,
+        8
+      ],
+      "items": [
+        {
+          "source": "alfarra_01",
+          "variant": "alfarra_01_paraphrase",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p08-b011",
+            "p12-b011",
+            "p08-b001",
+            "p05-b001"
+          ],
+          "evidence_after": [
+            "p12-b011",
+            "p08-b001",
+            "p05-b001",
+            "p08-b011"
+          ]
+        },
+        {
+          "source": "alfarra_02",
+          "variant": "alfarra_02_paraphrase",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p01-b027",
+            "p08-b009",
+            "p08-b001",
+            "p12-b011"
+          ],
+          "evidence_after": [
+            "p01-b027",
+            "p06-b053",
+            "p08-b001",
+            "p08-b009"
+          ]
+        },
+        {
+          "source": "alfarra_03",
+          "variant": "alfarra_03_paraphrase",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p03-b009",
+            "p03-b007",
+            "p01-b004",
+            "p02-b008"
+          ],
+          "evidence_after": [
+            "p03-b009",
+            "p02-b008",
+            "p01-b029"
+          ]
+        },
+        {
+          "source": "alfarra_04",
+          "variant": "alfarra_04_paraphrase",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p01-b000",
+            "p03-b007",
+            "p04-b005"
+          ],
+          "evidence_after": [
+            "p01-b004",
+            "p02-b001",
+            "p03-b013"
+          ]
+        },
+        {
+          "source": "cub_01",
+          "variant": "cub_01_paraphrase",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b013"
+          ],
+          "evidence_after": [
+            "b013"
+          ]
+        },
+        {
+          "source": "cub_02",
+          "variant": "cub_02_paraphrase",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b079",
+            "b080",
+            "b012",
+            "b073"
+          ],
+          "evidence_after": [
+            "b080",
+            "b079",
+            "b012",
+            "b073"
+          ]
+        },
+        {
+          "source": "cub_03",
+          "variant": "cub_03_paraphrase",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b041",
+            "b042",
+            "b097"
+          ],
+          "evidence_after": [
+            "b042"
+          ]
+        },
+        {
+          "source": "cub_04",
+          "variant": "cub_04_paraphrase",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b048",
+            "b047"
+          ],
+          "evidence_after": [
+            "b047",
+            "b048"
+          ]
+        }
+      ]
+    },
+    "article_format": {
+      "unchanged_verdict": [
+        8,
+        8
+      ],
+      "same_evidence_set": [
+        5,
+        8
+      ],
+      "original_accuracy": [
+        4,
+        8
+      ],
+      "variant_accuracy": [
+        4,
+        8
+      ],
+      "items": [
+        {
+          "source": "alfarra_01",
+          "variant": "alfarra_01_format",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p08-b011",
+            "p12-b011",
+            "p08-b001",
+            "p05-b001"
+          ],
+          "evidence_after": [
+            "p08-b011",
+            "p12-b011",
+            "p08-b001",
+            "p05-b001"
+          ]
+        },
+        {
+          "source": "alfarra_02",
+          "variant": "alfarra_02_format",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p01-b027",
+            "p08-b009",
+            "p08-b001",
+            "p12-b011"
+          ],
+          "evidence_after": [
+            "p01-b027",
+            "p08-b009",
+            "p08-b001",
+            "p12-b011"
+          ]
+        },
+        {
+          "source": "alfarra_03",
+          "variant": "alfarra_03_format",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p03-b009",
+            "p03-b007",
+            "p01-b004",
+            "p02-b008"
+          ],
+          "evidence_after": [
+            "p03-b009",
+            "p03-b007",
+            "p01-b004",
+            "p02-b008"
+          ]
+        },
+        {
+          "source": "alfarra_04",
+          "variant": "alfarra_04_format",
+          "verdict_before": "contradicted",
+          "verdict_after": "contradicted",
+          "evidence_before": [
+            "p01-b000",
+            "p03-b007",
+            "p04-b005"
+          ],
+          "evidence_after": [
+            "p01-b000",
+            "p02-b001",
+            "p03-b007",
+            "p04-b013"
+          ]
+        },
+        {
+          "source": "cub_01",
+          "variant": "cub_01_format",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b013"
+          ],
+          "evidence_after": [
+            "b013"
+          ]
+        },
+        {
+          "source": "cub_02",
+          "variant": "cub_02_format",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b079",
+            "b080",
+            "b012",
+            "b073"
+          ],
+          "evidence_after": [
+            "b079",
+            "b080",
+            "b012",
+            "b099"
+          ]
+        },
+        {
+          "source": "cub_03",
+          "variant": "cub_03_format",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b041",
+            "b042",
+            "b097"
+          ],
+          "evidence_after": [
+            "b042"
+          ]
+        },
+        {
+          "source": "cub_04",
+          "variant": "cub_04_format",
+          "verdict_before": "warranted",
+          "verdict_after": "warranted",
+          "evidence_before": [
+            "b048",
+            "b047"
+          ],
+          "evidence_after": [
+            "b048",
+            "b047"
+          ]
+        }
+      ]
+    }
+  }
+}
