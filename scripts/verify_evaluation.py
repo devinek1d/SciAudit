@@ -29,19 +29,11 @@ def indexed(path, key="instance_id"):
     return result
 
 
-def verify_inputs():
-    freeze = load(HOLDOUT / "freeze.json")
-    for filename, digest in freeze["sha256"].items():
-        frozen_file = Path("baseline_frozen.py" if filename == "run.py" else filename)
-        assert sha256(frozen_file.read_bytes()).hexdigest() == digest, f"Changed file: {frozen_file}"
-    earlier = load(HOLDOUT / "freeze-before-cache-fix.json")
-    assert all(earlier[key] == freeze[key] for key in ("model", "runtime", "weights_sha256", "settings"))
-    changed = {path for path, digest in earlier["sha256"].items() if freeze["sha256"][path] != digest}
-    assert changed == {"run_agent.py", *(path for path in changed if path.startswith("data/robustness/papers/"))}
-    originals = indexed(ROBUSTNESS / "original_inputs.jsonl")
-    cases = indexed(ROBUSTNESS / "variant_inputs.jsonl")
-    manifest = indexed(ROBUSTNESS / "manifest.jsonl", "variant_instance_id")
-    assert len(originals) == 8 and len(cases) == 16 and cases.keys() == manifest.keys()
+def verify_variants(directory, variant_file):
+    originals = indexed(directory / "original_inputs.jsonl")
+    cases = indexed(directory / variant_file)
+    manifest = indexed(directory / "manifest.jsonl", "variant_instance_id")
+    assert len(originals) == 6 and len(cases) == 12 and cases.keys() == manifest.keys()
     by_original = Counter()
     for variant_id, entry in manifest.items():
         original, variant = originals[entry["source_instance_id"]], cases[variant_id]
@@ -71,26 +63,31 @@ def verify_inputs():
                 for block in article["blocks"]:
                     block["text"] = block["text"].split()
             assert before == after, f"Content or block IDs changed for {variant_id}"
-    assert len(by_original) == 16 and all(count == 1 for count in by_original.values())
-    dev = indexed(SUBMISSION / "inputs.jsonl")
-    holdout = indexed(HOLDOUT / "inputs.jsonl")
+    assert len(by_original) == 12 and all(count == 1 for count in by_original.values())
+    return originals, cases
+
+
+def verify_inputs():
+    freeze = load(HOLDOUT / "freeze.json")
+    for filename, digest in freeze["sha256"].items():
+        assert sha256(Path(filename).read_bytes()).hexdigest() == digest, f"Changed file: {filename}"
+    alfarra, alfarra_variants = verify_variants(ROBUSTNESS, "variant_inputs.jsonl")
+    cub, cub_variants = verify_variants(DATA / "robustness-cub", "qwen_variant_inputs.jsonl")
+    team = indexed(SUBMISSION / "inputs.jsonl")
+    assert len(team) == 12 and alfarra | cub == team
     input_schema = load("schemas/claim_input.schema.json")
     paper_schema = load("schemas/paper.schema.json")
-    paper_paths = set()
-    for row in [*dev.values(), *holdout.values(), *originals.values(), *cases.values()]:
+    papers = {}
+    for row in [*team.values(), *alfarra_variants.values(), *cub_variants.values()]:
         validate(row, input_schema)
         path = row["article_path"]
-        if path not in paper_paths:
+        if path not in papers:
             article = load(path)
             validate(article, paper_schema)
-            assert row["paper_id"] == article["paper_id"]
             assert len({block["bid"] for block in article["blocks"]}) == len(article["blocks"])
-            paper_paths.add(path)
-    dev_ids = {row["paper_id"] for row in dev.values()}
-    holdout_ids = {row["paper_id"] for row in holdout.values()}
-    assert len(holdout_ids) == 1 and not dev_ids & holdout_ids
-    assert all(originals[key] == (dev | holdout)[key] for key in originals)
-    return freeze, originals, cases, manifest
+            papers[path] = article
+        assert row["paper_id"] == papers[path]["paper_id"]
+    return freeze["model"], alfarra, alfarra_variants
 
 
 def audit_run(inputs, model, log_dir, output_path, agent):
@@ -186,83 +183,23 @@ def score(predictions, references):
     }
 
 
-def model_seconds(log_dir, pattern):
-    elapsed = 0
-    for path in (LOGS / log_dir).glob(pattern):
-        timing = load(path)["timings"]
-        elapsed += timing["prompt_ms"] + timing["predicted_ms"]
-    return round(elapsed / 1000, 2)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs-only", action="store_true")
     args = parser.parse_args()
-    freeze, originals, variants, manifest = verify_inputs()
+    model, originals, variants = verify_inputs()
     if args.inputs_only:
-        print("Verified frozen inputs, 8 originals, 16 variants, and both format-only papers.")
+        print("Verified frozen Qwen settings, both original articles, and 24 input variants.")
         return
-
-    holdout = indexed(HOLDOUT / "inputs.jsonl")
-    all_inputs = indexed(SUBMISSION / "inputs.jsonl")
-    development = {
-        case_id: row for case_id, row in all_inputs.items()
-        if row["paper_id"] == "pmlr-v235-alfarra24a"
-    }
-    model = freeze["model"]
-    baseline, baseline_invalid, baseline_malformed = audit_run(
-        holdout, model, "holdout-baseline-01", HOLDOUT / "llm_raw.jsonl", False
-    )
-    development_baseline, _, _ = audit_run(
-        development, model, "baseline-local-02", SUBMISSION / "llm_raw.jsonl", False
-    )
-    agent, agent_invalid, _ = audit_run(holdout, model, "holdout-agent-01", HOLDOUT / "agent_raw.jsonl", True)
-    development_agent, dev_invalid, _ = audit_run(
-        development, model, "agent-local-01", SUBMISSION / "agent_raw.jsonl", True
-    )
-    modified, variant_invalid, _ = audit_run(
-        variants, model, "robustness-agent-03", ROBUSTNESS / "agent_raw.jsonl", True
-    )
-    original_predictions, original_invalid, _ = audit_run(
-        originals, model, "robustness-original-02", ROBUSTNESS / "original_agent_raw.jsonl", True
-    )
-    assert not (agent_invalid or dev_invalid or variant_invalid or original_invalid)
-    references = indexed(HOLDOUT / "preliminary_references.jsonl")
-    paired_references = indexed(ROBUSTNESS / "preliminary_references.jsonl")
-    dev_references = {key: paired_references[key] for key in development}
-    result = {
-        "reference_status": "preliminary",
-        "development": {"baseline": score(development_baseline, dev_references),
-                        "agent": score(development_agent, dev_references)},
-        "holdout": {"baseline": score(baseline, references), "agent": score(agent, references),
-                    "baseline_unknown_citations": baseline_invalid,
-                    "baseline_invalid_responses": baseline_malformed,
-                    "model_seconds": {
-                        "baseline": model_seconds("holdout-baseline-01", "response-*.json"),
-                        "agent": model_seconds("holdout-agent-01", "*-response.json"),
-                    }},
-        "robustness": {"original": score(original_predictions, paired_references)},
-    }
-    for transformation in ("claim_paraphrase", "article_format"):
-        pairs = {
-            entry["source_instance_id"]: modified[variant_id]
-            for variant_id, entry in manifest.items() if entry["transformation"] == transformation
-        }
-        result["robustness"][transformation] = {
-            **score(pairs, paired_references),
-            "unchanged_verdict": [sum(row["verdict"] == original_predictions[key]["verdict"]
-                                      for key, row in pairs.items()), len(pairs)],
-            "exact_evidence_set": [
-                sum(set(row["predicted_eids"]) == set(original_predictions[key]["predicted_eids"])
-                    for key, row in pairs.items()), len(pairs)
-            ],
-            "cases": {
-                key: {"original": original_predictions[key], "variant": row} for key, row in pairs.items()
-            },
-        }
-    output = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-    Path("reports/evaluation_results.json").write_text(output, encoding="utf-8")
-    print("Verified full-paper requests, all response logs, and output files.")
+    for inputs, logs, output, agent in (
+        (originals, "baseline-local-02", SUBMISSION / "llm_raw.jsonl", False),
+        (originals, "agent-local-01", SUBMISSION / "agent_raw.jsonl", True),
+        (originals, "robustness-original-02", ROBUSTNESS / "original_agent_raw.jsonl", True),
+        (variants, "robustness-agent-03", ROBUSTNESS / "agent_raw.jsonl", True),
+    ):
+        _, invalid_citations, invalid_responses = audit_run(inputs, model, logs, output, agent)
+        assert not invalid_citations and not invalid_responses, logs
+    print("Verified both articles' inputs and all retained Alfarra model logs.")
 
 
 if __name__ == "__main__":

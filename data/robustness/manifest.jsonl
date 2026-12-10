@@ -10,7 +10,3 @@
 {"source_instance_id": "alfarra_05", "variant_instance_id": "alfarra_05_format", "transformation": "article_format", "article_path": "data/robustness/papers/pmlr-v235-alfarra24a.json", "semantic_equivalence_checked": false}
 {"source_instance_id": "alfarra_06", "variant_instance_id": "alfarra_06_paraphrase", "transformation": "claim_paraphrase", "article_path": "data/papers/pmlr-v235-alfarra24a.json", "semantic_equivalence_checked": false}
 {"source_instance_id": "alfarra_06", "variant_instance_id": "alfarra_06_format", "transformation": "article_format", "article_path": "data/robustness/papers/pmlr-v235-alfarra24a.json", "semantic_equivalence_checked": false}
-{"source_instance_id": "resnet_03", "variant_instance_id": "resnet_03_paraphrase", "transformation": "claim_paraphrase", "article_path": "data/papers/arxiv-1512.03385v1.json", "semantic_equivalence_checked": false}
-{"source_instance_id": "resnet_03", "variant_instance_id": "resnet_03_format", "transformation": "article_format", "article_path": "data/robustness/papers/arxiv-1512.03385v1.json", "semantic_equivalence_checked": false}
-{"source_instance_id": "resnet_05", "variant_instance_id": "resnet_05_paraphrase", "transformation": "claim_paraphrase", "article_path": "data/papers/arxiv-1512.03385v1.json", "semantic_equivalence_checked": false}
-{"source_instance_id": "resnet_05", "variant_instance_id": "resnet_05_format", "transformation": "article_format", "article_path": "data/robustness/papers/arxiv-1512.03385v1.json", "semantic_equivalence_checked": false}

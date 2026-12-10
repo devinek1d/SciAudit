@@ -7,12 +7,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 REQUIRED = [
     "README.md", "README-ru.md", "requirements.txt", "run.py", "run_agent.py", "baseline_frozen.py",
-    "output/pdf/alfarra24a.pdf", "output/pdf/1512.03385v1.pdf",
+    "output/pdf/alfarra24a.pdf",
     "output/pdf/cub_paper.pdf",
     "data/submission/inputs.jsonl", "data/submission/llm_raw.jsonl",
-    "data/submission/agent_raw.jsonl", "data/holdout/agent_raw.jsonl", "data/holdout/llm_raw.jsonl",
+    "data/submission/agent_raw.jsonl",
     "data/robustness/original_agent_raw.jsonl", "data/robustness/agent_raw.jsonl", "reports/report.md",
-    "reports/contributions.md", "reports/evaluation_results.json", "reports/team_metrics.json",
+    "reports/contributions.md", "reports/cub_qwen_metrics.json",
     "output/submission/SciAudit-report-ru.pdf", "output/submission/SciAudit-defense-ru.pptx",
     "data/submission/manual.jsonl", "data/submission/llm_corrected.jsonl",
     "data/submission/agent_corrected.jsonl", "data/submission/reviews.jsonl",
@@ -20,10 +20,9 @@ REQUIRED = [
     "data/review/paraphrase_reviews.jsonl", "reports/agreed_qwen_metrics.json",
 ]
 DIRECTORIES = [
-    "scripts", "schemas", "data", "reports", "archive/resnet",
-    "logs/baseline-local-01", "logs/baseline-local-02", "logs/agent-local-01",
-    "logs/holdout-baseline-01", "logs/holdout-agent-01",
-    "logs/robustness-agent-01", "logs/robustness-original-02", "logs/robustness-agent-03",
+    "scripts", "schemas", "data", "reports",
+    "logs/baseline-local-02", "logs/agent-local-01",
+    "logs/robustness-original-02", "logs/robustness-agent-03",
     "logs/cub-qwen-original-baseline", "logs/cub-qwen-original-agent", "logs/cub-qwen-variant-agent",
 ]
 

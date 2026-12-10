@@ -71,17 +71,18 @@ def main():
     freeze = json.loads((ROOT / "data/holdout/freeze.json").read_text(encoding="utf-8"))
     frozen_checks = {}
     for name, expected in freeze["sha256"].items():
-        path = ROOT / ("baseline_frozen.py" if name == "run.py" else name)
+        path = ROOT / name
         actual = digest(path)
         frozen_checks[name] = {"expected": expected, "actual": actual, "match": actual == expected}
     if not all(item["match"] for item in frozen_checks.values()):
         raise ValueError("Frozen files failed hash verification.")
-    references = {r["instance_id"]: r for r in rows(DATA / "preliminary_references.jsonl")}
+    references = {r["instance_id"]: r for r in rows(ROOT / "data/submission/final_annotations.jsonl")
+                  if r["instance_id"].startswith("cub_")}
     result = {
         "model": freeze["model"], "runtime": freeze["runtime"], "settings": freeze["settings"],
         "weights_sha256": freeze["weights_sha256"],
         "frozen_file_checks": frozen_checks,
-        "reference_status": "Preliminary references. Independent confirmation of paraphrase equivalence is pending.",
+        "reference_status": "Agreed CUB labels. See data/review/paraphrase_reviews.jsonl for confirmed paraphrases.",
         "runs": {},
     }
     originals = {}

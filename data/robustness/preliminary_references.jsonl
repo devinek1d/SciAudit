@@ -1,8 +1,0 @@
-{"instance_id": "alfarra_01", "verdict": "warranted", "supporting_eids": ["p05-b001-table", "p07-b002"]}
-{"instance_id": "alfarra_02", "verdict": "warranted", "supporting_eids": ["p01-b027", "p05-b001-table"]}
-{"instance_id": "alfarra_03", "verdict": "warranted", "supporting_eids": ["p01-b029", "p05-b013"]}
-{"instance_id": "alfarra_04", "verdict": "warranted", "supporting_eids": ["p04-b014", "p04-b009-table"]}
-{"instance_id": "alfarra_05", "verdict": "warranted", "supporting_eids": ["p03-b007", "p04-b007", "p04-b008", "p04-b012"]}
-{"instance_id": "alfarra_06", "verdict": "warranted", "supporting_eids": ["p07-b016", "p08-b007"]}
-{"instance_id": "resnet_03", "verdict": "warranted", "supporting_eids": ["S4.T2.3", "S4.SS1.p3.1"]}
-{"instance_id": "resnet_05", "verdict": "warranted", "supporting_eids": ["S4.SS1.p14.1"]}

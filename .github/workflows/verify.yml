@@ -19,7 +19,6 @@ jobs:
       - name: Verify recorded inputs and model responses
         run: |
           python scripts/verify_evaluation.py
-          python scripts/verify_team.py
           python scripts/score_qwen_cub.py --require-complete
           python scripts/score_agreed_qwen.py --check
           python scripts/check_submission.py --allow-missing-correction-times

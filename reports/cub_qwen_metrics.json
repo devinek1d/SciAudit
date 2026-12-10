@@ -11,7 +11,7 @@
   },
   "weights_sha256": "34c03032b8697e0f2be00a51fc87309cddf284ed03b670ef51b656f0560b291f",
   "frozen_file_checks": {
-    "run.py": {
+    "baseline_frozen.py": {
       "expected": "0372f2b3abb9c1ebbb346d0e11d6c43eb822e62dad300643f066942f14b31db6",
       "actual": "0372f2b3abb9c1ebbb346d0e11d6c43eb822e62dad300643f066942f14b31db6",
       "match": true
@@ -26,34 +26,9 @@
       "actual": "9eee36003502beea2e587dff93c69f92828e406a44630a295f22d853cc2660c6",
       "match": true
     },
-    "data/holdout/inputs.jsonl": {
-      "expected": "874db44b4642e0d0c4a9be974a10116f9b490921c1dd14db2aee03a7776997e8",
-      "actual": "874db44b4642e0d0c4a9be974a10116f9b490921c1dd14db2aee03a7776997e8",
-      "match": true
-    },
-    "data/holdout/preliminary_references.jsonl": {
-      "expected": "7b2462a7ed7d870a30c1a5e076058de20bd66f2d6e621f9d14747713079271a4",
-      "actual": "7b2462a7ed7d870a30c1a5e076058de20bd66f2d6e621f9d14747713079271a4",
-      "match": true
-    },
-    "data/robustness/original_inputs.jsonl": {
-      "expected": "a7c71e46bac8257f36b9f3b3c69738b5dc92579069905c2da11fd0403eadc850",
-      "actual": "a7c71e46bac8257f36b9f3b3c69738b5dc92579069905c2da11fd0403eadc850",
-      "match": true
-    },
-    "data/robustness/variant_inputs.jsonl": {
-      "expected": "097493f6ea4244b172397a73d5d1afae571aa68d4ce44670e954bffe839fe810",
-      "actual": "097493f6ea4244b172397a73d5d1afae571aa68d4ce44670e954bffe839fe810",
-      "match": true
-    },
-    "data/robustness/manifest.jsonl": {
-      "expected": "d77d4a7bdebe686738e559ca33fa0471e7f5318e51750f1d23ee48aee7f410d8",
-      "actual": "d77d4a7bdebe686738e559ca33fa0471e7f5318e51750f1d23ee48aee7f410d8",
-      "match": true
-    },
-    "data/robustness/preliminary_references.jsonl": {
-      "expected": "7387331d953f3fd9a28e8b08ebe568bbc799abdebead005b635433ace7712e92",
-      "actual": "7387331d953f3fd9a28e8b08ebe568bbc799abdebead005b635433ace7712e92",
+    "data/submission/inputs.jsonl": {
+      "expected": "d45f57e6b3ab2cae205aab19dd1f885109b4093fe33b8d80c53f559b4cad12fb",
+      "actual": "d45f57e6b3ab2cae205aab19dd1f885109b4093fe33b8d80c53f559b4cad12fb",
       "match": true
     },
     "data/papers/pmlr-v235-alfarra24a.json": {
@@ -61,9 +36,9 @@
       "actual": "8de551c96570da6574881955fd4bbd88a9e1354151aa9542d345c53031d1a643",
       "match": true
     },
-    "data/papers/arxiv-1512.03385v1.json": {
-      "expected": "7a37c45e68d23c41b2a381b89e1230d0c355d1628a42c593ed8f9cd61c8159e1",
-      "actual": "7a37c45e68d23c41b2a381b89e1230d0c355d1628a42c593ed8f9cd61c8159e1",
+    "data/papers/arxiv-2505.16518v3.json": {
+      "expected": "0303b7f113addfbbaa46e629f75fd46362a2d62688ce5ab0e417fa829b3db3fd",
+      "actual": "0303b7f113addfbbaa46e629f75fd46362a2d62688ce5ab0e417fa829b3db3fd",
       "match": true
     },
     "data/robustness/papers/pmlr-v235-alfarra24a.json": {
@@ -71,13 +46,43 @@
       "actual": "bb13ecdcda9ccd01f895977de80ebcf8578a5bf19c7f245cb4ae05dcff2d899d",
       "match": true
     },
-    "data/robustness/papers/arxiv-1512.03385v1.json": {
-      "expected": "6bd08dfcacb61cc8c3f23744d645cec741c1aea7d1482ec470cbd5f3c786ce6e",
-      "actual": "6bd08dfcacb61cc8c3f23744d645cec741c1aea7d1482ec470cbd5f3c786ce6e",
+    "data/robustness-cub/papers/arxiv-2505.16518v3.json": {
+      "expected": "6fb4bc80cf92b2fcba47f7d424aa8d3db18b1716fb9735e94ddac8dc291a5be6",
+      "actual": "6fb4bc80cf92b2fcba47f7d424aa8d3db18b1716fb9735e94ddac8dc291a5be6",
+      "match": true
+    },
+    "data/robustness/original_inputs.jsonl": {
+      "expected": "361b6721ccdf1f3af6fe88ec7b57a6930b251bd7c9e6f0b32590245dd9aa1840",
+      "actual": "361b6721ccdf1f3af6fe88ec7b57a6930b251bd7c9e6f0b32590245dd9aa1840",
+      "match": true
+    },
+    "data/robustness/variant_inputs.jsonl": {
+      "expected": "087c367a2b489d4c76b763f0b1885886bf97e8d554cc33724ceb519322f6a600",
+      "actual": "087c367a2b489d4c76b763f0b1885886bf97e8d554cc33724ceb519322f6a600",
+      "match": true
+    },
+    "data/robustness/manifest.jsonl": {
+      "expected": "56e84dbe5d4b6db28f23bcfcbb91eb5cbdfd4d2f6809ab05ce3ecc37e790ad78",
+      "actual": "56e84dbe5d4b6db28f23bcfcbb91eb5cbdfd4d2f6809ab05ce3ecc37e790ad78",
+      "match": true
+    },
+    "data/robustness-cub/original_inputs.jsonl": {
+      "expected": "8e1eab7d7240b1fb5e1bcc29503b34a7f9e174d18c08e48401e3dc7829e4f3cf",
+      "actual": "8e1eab7d7240b1fb5e1bcc29503b34a7f9e174d18c08e48401e3dc7829e4f3cf",
+      "match": true
+    },
+    "data/robustness-cub/qwen_variant_inputs.jsonl": {
+      "expected": "74b7672b68d5e7b4086306b943a9263c2063baa116ba73764c33ff8a73b4e539",
+      "actual": "74b7672b68d5e7b4086306b943a9263c2063baa116ba73764c33ff8a73b4e539",
+      "match": true
+    },
+    "data/robustness-cub/manifest.jsonl": {
+      "expected": "78e4569f6db4859b7c353276b1dad49e4226d24e2e67b3e1abcd364d81bfac82",
+      "actual": "78e4569f6db4859b7c353276b1dad49e4226d24e2e67b3e1abcd364d81bfac82",
       "match": true
     }
   },
-  "reference_status": "Preliminary references. Independent confirmation of paraphrase equivalence is pending.",
+  "reference_status": "Agreed CUB labels. See data/review/paraphrase_reviews.jsonl for confirmed paraphrases.",
   "runs": {
     "baseline_original": {
       "status": "complete",
@@ -90,11 +95,11 @@
         "n": 6,
         "verdict_matches": 6,
         "verdict_agreement": 1.0,
-        "evidence_hits": 3,
+        "evidence_hits": 2,
         "evidence_citations": 19,
         "evidence_reference_total": 10,
-        "evidence_precision": 0.15789473684210525,
-        "evidence_recall": 0.3
+        "evidence_precision": 0.10526315789473684,
+        "evidence_recall": 0.2
       },
       "variant_groups": {},
       "timing": {
@@ -121,10 +126,17 @@
           "source_instance_id": "cub_01",
           "reference": {
             "instance_id": "cub_01",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b013"
-            ]
+            ],
+            "rationale": "Таблица 1 приводит размер тестовой части и распределение типов контекста.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "timing": {
             "prompt_ms": 218518.095,
@@ -150,11 +162,18 @@
           "source_instance_id": "cub_02",
           "reference": {
             "instance_id": "cub_02",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b079",
               "b080"
-            ]
+            ],
+            "rationale": "Таблица 19 приводит значения, а текст указывает на максимум у Pythia и минимум у GPT-2 XL.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 15
           },
           "timing": {
             "prompt_ms": 5280.179,
@@ -180,11 +199,17 @@
           "source_instance_id": "cub_03",
           "reference": {
             "instance_id": "cub_03",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
-              "b042",
-              "b043"
-            ]
+              "b042"
+            ],
+            "rationale": "Таблица 3 сама подтверждает точную пару для CounterFact: Qwen 32B Instruct и Multi-agent, robustness 100,0, faithfulness 60,32. Блок b043 даёт общий контекст, но для этого числа не нужен.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 23
           },
           "timing": {
             "prompt_ms": 4861.688,
@@ -208,11 +233,19 @@
           "source_instance_id": "cub_04",
           "reference": {
             "instance_id": "cub_04",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
+              "b028",
               "b047",
               "b048"
-            ]
+            ],
+            "rationale": "В таблице 4 максимум указан для PH3 +memory на конфликтных контекстах DRUID (ρ = 0,77). Добавлен b028, чтобы явно ограничить анализ связи с instruction tuning семейством моделей Qwen.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 21
           },
           "timing": {
             "prompt_ms": 4768.174,
@@ -239,11 +272,18 @@
           "source_instance_id": "cub_05",
           "reference": {
             "instance_id": "cub_05",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b035",
               "b066"
-            ]
+            ],
+            "rationale": "В разделе анализа авторы прямо описывают закономерность для CounterFact; таблица 6 служит дополнительным источником.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "timing": {
             "prompt_ms": 4820.07,
@@ -270,10 +310,17 @@
           "source_instance_id": "cub_06",
           "reference": {
             "instance_id": "cub_06",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b110"
-            ]
+            ],
+            "rationale": "Раздел о вычислительных ресурсах приводит общий бюджет и расходы на API-модели.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 16
           },
           "timing": {
             "prompt_ms": 5258.646,
@@ -296,11 +343,11 @@
         "n": 6,
         "verdict_matches": 2,
         "verdict_agreement": 0.3333333333333333,
-        "evidence_hits": 9,
+        "evidence_hits": 8,
         "evidence_citations": 23,
         "evidence_reference_total": 10,
-        "evidence_precision": 0.391304347826087,
-        "evidence_recall": 0.9
+        "evidence_precision": 0.34782608695652173,
+        "evidence_recall": 0.8
       },
       "variant_groups": {},
       "timing": {
@@ -330,10 +377,17 @@
           "source_instance_id": "cub_01",
           "reference": {
             "instance_id": "cub_01",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b013"
-            ]
+            ],
+            "rationale": "Таблица 1 приводит размер тестовой части и распределение типов контекста.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "stage_comparison": {
             "draft": {
@@ -386,11 +440,18 @@
           "source_instance_id": "cub_02",
           "reference": {
             "instance_id": "cub_02",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b079",
               "b080"
-            ]
+            ],
+            "rationale": "Таблица 19 приводит значения, а текст указывает на максимум у Pythia и минимум у GPT-2 XL.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 15
           },
           "stage_comparison": {
             "draft": {
@@ -445,11 +506,17 @@
           "source_instance_id": "cub_03",
           "reference": {
             "instance_id": "cub_03",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
-              "b042",
-              "b043"
-            ]
+              "b042"
+            ],
+            "rationale": "Таблица 3 сама подтверждает точную пару для CounterFact: Qwen 32B Instruct и Multi-agent, robustness 100,0, faithfulness 60,32. Блок b043 даёт общий контекст, но для этого числа не нужен.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 23
           },
           "stage_comparison": {
             "draft": {
@@ -504,11 +571,19 @@
           "source_instance_id": "cub_04",
           "reference": {
             "instance_id": "cub_04",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
+              "b028",
               "b047",
               "b048"
-            ]
+            ],
+            "rationale": "В таблице 4 максимум указан для PH3 +memory на конфликтных контекстах DRUID (ρ = 0,77). Добавлен b028, чтобы явно ограничить анализ связи с instruction tuning семейством моделей Qwen.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 21
           },
           "stage_comparison": {
             "draft": {
@@ -563,11 +638,18 @@
           "source_instance_id": "cub_05",
           "reference": {
             "instance_id": "cub_05",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b035",
               "b066"
-            ]
+            ],
+            "rationale": "В разделе анализа авторы прямо описывают закономерность для CounterFact; таблица 6 служит дополнительным источником.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "stage_comparison": {
             "draft": {
@@ -622,10 +704,17 @@
           "source_instance_id": "cub_06",
           "reference": {
             "instance_id": "cub_06",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b110"
-            ]
+            ],
+            "rationale": "Раздел о вычислительных ресурсах приводит общий бюджет и расходы на API-модели.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 16
           },
           "stage_comparison": {
             "draft": {
@@ -675,22 +764,22 @@
         "n": 12,
         "verdict_matches": 1,
         "verdict_agreement": 0.08333333333333333,
-        "evidence_hits": 17,
+        "evidence_hits": 15,
         "evidence_citations": 43,
         "evidence_reference_total": 20,
-        "evidence_precision": 0.3953488372093023,
-        "evidence_recall": 0.85
+        "evidence_precision": 0.3488372093023256,
+        "evidence_recall": 0.75
       },
       "variant_groups": {
         "paraphrase": {
           "n": 6,
           "verdict_matches": 0,
           "verdict_agreement": 0.0,
-          "evidence_hits": 9,
+          "evidence_hits": 8,
           "evidence_citations": 20,
           "evidence_reference_total": 10,
-          "evidence_precision": 0.45,
-          "evidence_recall": 0.9,
+          "evidence_precision": 0.4,
+          "evidence_recall": 0.8,
           "verdict_stable_vs_original": 2,
           "evidence_set_stable_vs_original": 1,
           "rationale_exactly_same_vs_original": 0
@@ -699,11 +788,11 @@
           "n": 6,
           "verdict_matches": 1,
           "verdict_agreement": 0.16666666666666666,
-          "evidence_hits": 8,
+          "evidence_hits": 7,
           "evidence_citations": 23,
           "evidence_reference_total": 10,
-          "evidence_precision": 0.34782608695652173,
-          "evidence_recall": 0.8,
+          "evidence_precision": 0.30434782608695654,
+          "evidence_recall": 0.7,
           "verdict_stable_vs_original": 4,
           "evidence_set_stable_vs_original": 2,
           "rationale_exactly_same_vs_original": 0
@@ -737,10 +826,17 @@
           "source_instance_id": "cub_01",
           "reference": {
             "instance_id": "cub_01",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b013"
-            ]
+            ],
+            "rationale": "Таблица 1 приводит размер тестовой части и распределение типов контекста.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "stage_comparison": {
             "draft": {
@@ -795,10 +891,17 @@
           "source_instance_id": "cub_01",
           "reference": {
             "instance_id": "cub_01",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b013"
-            ]
+            ],
+            "rationale": "Таблица 1 приводит размер тестовой части и распределение типов контекста.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "stage_comparison": {
             "draft": {
@@ -850,11 +953,18 @@
           "source_instance_id": "cub_02",
           "reference": {
             "instance_id": "cub_02",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b079",
               "b080"
-            ]
+            ],
+            "rationale": "Таблица 19 приводит значения, а текст указывает на максимум у Pythia и минимум у GPT-2 XL.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 15
           },
           "stage_comparison": {
             "draft": {
@@ -909,11 +1019,18 @@
           "source_instance_id": "cub_02",
           "reference": {
             "instance_id": "cub_02",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b079",
               "b080"
-            ]
+            ],
+            "rationale": "Таблица 19 приводит значения, а текст указывает на максимум у Pythia и минимум у GPT-2 XL.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 15
           },
           "stage_comparison": {
             "draft": {
@@ -968,11 +1085,17 @@
           "source_instance_id": "cub_03",
           "reference": {
             "instance_id": "cub_03",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
-              "b042",
-              "b043"
-            ]
+              "b042"
+            ],
+            "rationale": "Таблица 3 сама подтверждает точную пару для CounterFact: Qwen 32B Instruct и Multi-agent, robustness 100,0, faithfulness 60,32. Блок b043 даёт общий контекст, но для этого числа не нужен.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 23
           },
           "stage_comparison": {
             "draft": {
@@ -1027,11 +1150,17 @@
           "source_instance_id": "cub_03",
           "reference": {
             "instance_id": "cub_03",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
-              "b042",
-              "b043"
-            ]
+              "b042"
+            ],
+            "rationale": "Таблица 3 сама подтверждает точную пару для CounterFact: Qwen 32B Instruct и Multi-agent, robustness 100,0, faithfulness 60,32. Блок b043 даёт общий контекст, но для этого числа не нужен.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 23
           },
           "stage_comparison": {
             "draft": {
@@ -1086,11 +1215,19 @@
           "source_instance_id": "cub_04",
           "reference": {
             "instance_id": "cub_04",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
+              "b028",
               "b047",
               "b048"
-            ]
+            ],
+            "rationale": "В таблице 4 максимум указан для PH3 +memory на конфликтных контекстах DRUID (ρ = 0,77). Добавлен b028, чтобы явно ограничить анализ связи с instruction tuning семейством моделей Qwen.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 21
           },
           "stage_comparison": {
             "draft": {
@@ -1145,11 +1282,19 @@
           "source_instance_id": "cub_04",
           "reference": {
             "instance_id": "cub_04",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
+              "b028",
               "b047",
               "b048"
-            ]
+            ],
+            "rationale": "В таблице 4 максимум указан для PH3 +memory на конфликтных контекстах DRUID (ρ = 0,77). Добавлен b028, чтобы явно ограничить анализ связи с instruction tuning семейством моделей Qwen.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "resolved",
+            "human_minutes": 21
           },
           "stage_comparison": {
             "draft": {
@@ -1204,11 +1349,18 @@
           "source_instance_id": "cub_05",
           "reference": {
             "instance_id": "cub_05",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b035",
               "b066"
-            ]
+            ],
+            "rationale": "В разделе анализа авторы прямо описывают закономерность для CounterFact; таблица 6 служит дополнительным источником.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "stage_comparison": {
             "draft": {
@@ -1263,11 +1415,18 @@
           "source_instance_id": "cub_05",
           "reference": {
             "instance_id": "cub_05",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b035",
               "b066"
-            ]
+            ],
+            "rationale": "В разделе анализа авторы прямо описывают закономерность для CounterFact; таблица 6 служит дополнительным источником.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 14
           },
           "stage_comparison": {
             "draft": {
@@ -1322,10 +1481,17 @@
           "source_instance_id": "cub_06",
           "reference": {
             "instance_id": "cub_06",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b110"
-            ]
+            ],
+            "rationale": "Раздел о вычислительных ресурсах приводит общий бюджет и расходы на API-модели.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 16
           },
           "stage_comparison": {
             "draft": {
@@ -1378,10 +1544,17 @@
           "source_instance_id": "cub_06",
           "reference": {
             "instance_id": "cub_06",
+            "method": "final",
             "verdict": "warranted",
             "supporting_eids": [
               "b110"
-            ]
+            ],
+            "rationale": "Раздел о вычислительных ресурсах приводит общий бюджет и расходы на API-модели.",
+            "annotator_id": "qwxlyx",
+            "reviewer_id": "devinek1d",
+            "changes_from_raw": [],
+            "review_status": "agreed",
+            "human_minutes": 16
           },
           "stage_comparison": {
             "draft": {

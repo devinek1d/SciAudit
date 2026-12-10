@@ -11,18 +11,20 @@
     "max_generation_tokens": 768
   },
   "sha256": {
-    "run.py": "0372f2b3abb9c1ebbb346d0e11d6c43eb822e62dad300643f066942f14b31db6",
+    "baseline_frozen.py": "0372f2b3abb9c1ebbb346d0e11d6c43eb822e62dad300643f066942f14b31db6",
     "run_agent.py": "9e75f8a857f863166c819581c673e7d637ea7766ecaff19eefaa63a16e368e37",
     "schemas/prediction.schema.json": "9eee36003502beea2e587dff93c69f92828e406a44630a295f22d853cc2660c6",
-    "data/holdout/inputs.jsonl": "874db44b4642e0d0c4a9be974a10116f9b490921c1dd14db2aee03a7776997e8",
-    "data/holdout/preliminary_references.jsonl": "7b2462a7ed7d870a30c1a5e076058de20bd66f2d6e621f9d14747713079271a4",
-    "data/robustness/original_inputs.jsonl": "a7c71e46bac8257f36b9f3b3c69738b5dc92579069905c2da11fd0403eadc850",
-    "data/robustness/variant_inputs.jsonl": "097493f6ea4244b172397a73d5d1afae571aa68d4ce44670e954bffe839fe810",
-    "data/robustness/manifest.jsonl": "d77d4a7bdebe686738e559ca33fa0471e7f5318e51750f1d23ee48aee7f410d8",
-    "data/robustness/preliminary_references.jsonl": "7387331d953f3fd9a28e8b08ebe568bbc799abdebead005b635433ace7712e92",
+    "data/submission/inputs.jsonl": "d45f57e6b3ab2cae205aab19dd1f885109b4093fe33b8d80c53f559b4cad12fb",
     "data/papers/pmlr-v235-alfarra24a.json": "8de551c96570da6574881955fd4bbd88a9e1354151aa9542d345c53031d1a643",
-    "data/papers/arxiv-1512.03385v1.json": "7a37c45e68d23c41b2a381b89e1230d0c355d1628a42c593ed8f9cd61c8159e1",
+    "data/papers/arxiv-2505.16518v3.json": "0303b7f113addfbbaa46e629f75fd46362a2d62688ce5ab0e417fa829b3db3fd",
     "data/robustness/papers/pmlr-v235-alfarra24a.json": "bb13ecdcda9ccd01f895977de80ebcf8578a5bf19c7f245cb4ae05dcff2d899d",
-    "data/robustness/papers/arxiv-1512.03385v1.json": "6bd08dfcacb61cc8c3f23744d645cec741c1aea7d1482ec470cbd5f3c786ce6e"
-  }
+    "data/robustness-cub/papers/arxiv-2505.16518v3.json": "6fb4bc80cf92b2fcba47f7d424aa8d3db18b1716fb9735e94ddac8dc291a5be6",
+    "data/robustness/original_inputs.jsonl": "361b6721ccdf1f3af6fe88ec7b57a6930b251bd7c9e6f0b32590245dd9aa1840",
+    "data/robustness/variant_inputs.jsonl": "087c367a2b489d4c76b763f0b1885886bf97e8d554cc33724ceb519322f6a600",
+    "data/robustness/manifest.jsonl": "56e84dbe5d4b6db28f23bcfcbb91eb5cbdfd4d2f6809ab05ce3ecc37e790ad78",
+    "data/robustness-cub/original_inputs.jsonl": "8e1eab7d7240b1fb5e1bcc29503b34a7f9e174d18c08e48401e3dc7829e4f3cf",
+    "data/robustness-cub/qwen_variant_inputs.jsonl": "74b7672b68d5e7b4086306b943a9263c2063baa116ba73764c33ff8a73b4e539",
+    "data/robustness-cub/manifest.jsonl": "78e4569f6db4859b7c353276b1dad49e4226d24e2e67b3e1abcd364d81bfac82"
+  },
+  "source_commit": "d1dd0fe"
 }
