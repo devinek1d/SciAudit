@@ -11,4 +11,4 @@ The experiment compares one model call with a two-stage agent over 12 claims fro
 | CUB | Baseline | 6/6 | 2/19 | 2/10 |
 | CUB | Agent | 2/6 | 8/23 | 8/10 |
 
-The CUB second pass changed 1 verdicts and 0 evidence sets. The robustness test covers 12 original claims and 24 input variants. All 12 claims have participant reviews and reconciled labels. Eight paraphrases have been confirmed. Draft corrections for the new CUB Qwen outputs still await participant review. Individual correction times were unavailable. [CUB metrics and saved predictions](cub_qwen_metrics.json) · [Verification commands](../README-ru.md)
+The CUB second pass changed one verdict and retained all evidence sets. The robustness test covers 12 original claims and 24 input variants. All 12 claims have participant reviews and reconciled labels. Eight paraphrases have been confirmed. The supplied review table accepts all 12 CUB Qwen corrections. Individual correction times were unavailable. [CUB metrics and saved predictions](cub_qwen_metrics.json) · [Verification commands](../README-ru.md)

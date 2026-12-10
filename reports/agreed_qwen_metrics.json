@@ -117,7 +117,7 @@
           },
           "verdict_corrections": 0,
           "evidence_corrections": 6,
-          "draft_corrections": 6
+          "draft_corrections": 0
         },
         "agent": {
           "verdict_agreement": [
@@ -139,7 +139,7 @@
           },
           "verdict_corrections": 4,
           "evidence_corrections": 6,
-          "draft_corrections": 6
+          "draft_corrections": 0
         }
       },
       "robustness": {

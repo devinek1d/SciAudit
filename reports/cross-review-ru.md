@@ -7,6 +7,6 @@
 | Alfarra | 6/6 | 102 мин |
 | CUB | 6/6 | 103 мин |
 
-Общие замеры сверки ответов модели сохранены отдельно от времени перекрёстной проверки. Правки ответов Qwen на CUB ожидают подтверждения участников. [Сводка времени](../data/submission/human_time_summary.json) · [Ответы бейзлайна после сверки](../data/submission/llm_corrected.jsonl) · [Ответы агента после сверки](../data/submission/agent_corrected.jsonl)
+Общие замеры сверки ответов модели сохранены отдельно от времени перекрёстной проверки. По таблице сверки приняты все 12 правок ответов Qwen на CUB. [Сводка времени](../data/submission/human_time_summary.json) · [Ответы бейзлайна после сверки](../data/submission/llm_corrected.jsonl) · [Ответы агента после сверки](../data/submission/agent_corrected.jsonl)
 
 Подтверждена эквивалентность восьми перефразировок, по четыре на статью. [Решения по перефразировкам](../data/review/paraphrase_reviews.jsonl)
