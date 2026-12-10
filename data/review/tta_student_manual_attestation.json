@@ -9,10 +9,65 @@
     "alfarra_05",
     "alfarra_06"
   ],
-  "attestation": "Данис сообщил, что записал вердикты и блоки доказательств до просмотра предложений помощника.",
+  "attestation": "Данис сообщил, что записал вердикты и доказательства до подсказок, и подтвердил, что шесть присланных строк совпадают с первыми записями по вердиктам, блокам и объяснениям.",
   "recorded_by": "assistant",
-  "original_rows_verified_against_later_source_review": false,
   "original_manual_human_minutes": null,
   "later_source_review_file": "data/review/tta_student_review.jsonl",
-  "later_source_review_minutes_not_reused": true
+  "later_source_review_minutes_not_reused": true,
+  "rows_match_original_according_to_student": true,
+  "annotations": [
+    {
+      "instance_id": "alfarra_01",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p05-b001-table",
+        "p12-b003"
+      ],
+      "rationale": "В таблице 2 средняя ошибка SHOT при эпизодической онлайн-оценке ImageNet-C составляет 59,1%, у SAR — 63,4%. В приложении средний интервал адаптации C(g) равен 3 для SHOT и 8 для SAR, что подтверждает преимущество SHOT по скорости адаптации."
+    },
+    {
+      "instance_id": "alfarra_02",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p01-b027",
+        "p05-b001-table"
+      ],
+      "rationale": "Подпись к рисунку 1 прямо указывает среднюю ошибку AdaBN 68,5% и SAR 56,2% при офлайн-оценке. В таблице 2 для SAR в офлайн-строке тоже 56,2%; для AdaBN средняя ошибка в указанной строке — 68,5%."
+    },
+    {
+      "instance_id": "alfarra_03",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p01-b029"
+      ],
+      "rationale": "Во введении авторы описывают TTA как адаптацию предобученной нейронной сети во время тестирования с использованием неразмеченных входных данных и вспомогательной задачи."
+    },
+    {
+      "instance_id": "alfarra_04",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p01-b030",
+        "p02-b001"
+      ],
+      "rationale": "Дополнительные вычислительные затраты TTA снижают скорость инференса. Входной поток продолжается независимо от скорости метода, поэтому занятый метод может пропускать поступающие данные для адаптации."
+    },
+    {
+      "instance_id": "alfarra_05",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p03-b007"
+      ],
+      "rationale": "Подпись к рисунку 2 говорит, что медленные методы адаптируются на меньшей части входного потока. Для остальных данных прогнозы формируются без дополнительной адаптации последней адаптированной версией модели."
+    },
+    {
+      "instance_id": "alfarra_06",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "p07-b016",
+        "p07-b020",
+        "p08-b007"
+      ],
+      "rationale": "В разделе 4.3 сравнивают пять методов при пяти относительных скоростях потока: 1/16, 1/8, 1/4, 1/2 и 1. На рисунке 4 у EATA наименьшая средняя ошибка при каждой скорости, что подтверждает текст результатов на странице 8."
+    }
+  ]
 }
