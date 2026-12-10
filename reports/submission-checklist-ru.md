@@ -21,6 +21,9 @@
 
 ## Перед загрузкой
 
+Начните с [главной](../README.md) и [карты файлов](repository-layout-ru.md). Команда `python scripts/check_submission.py --data-dir data/submission` проверяет готовность JSONL, но не заменяет проверку по PDF. ResNet не добавляется в финальные данные.
+
+
 Участник по Alfarra проверяет CUB, участник по CUB проверяет Alfarra. Каждый записывает своё решение, доказательства и фактическое время. Затем команда подтверждает смысл перефразировок и согласует итоговые метки. [Лист перекрёстной проверки](cross-review-ru.md)
 
 В каталоге курса у Alfarra **ID 27**, у CUB **ID 5**. Проверьте строки своей команды в [листе выбора статей](https://docs.google.com/spreadsheets/d/1J-VBgzOlYBpTxO0L42w02if8b3RcAWLE94mgGLLzHC8/edit#gid=0).
