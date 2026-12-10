@@ -40,6 +40,8 @@ python scripts/build_submission.py
 
 Для самостоятельной перекрёстной проверки подготовлены листы [Alfarra](reports/independent-review/alfarra-ru.md) и [CUB](reports/independent-review/cub-ru.md). После проверки каждый участник сохраняет свои решения с помощью `scripts/collect_annotation.py`. Команда `python scripts/check_submission.py` сверяет покрытие обязательных файлов по всем 12 утверждениям. Фактические замеры, независимые решения и итоговая согласованная разметка ожидают подтверждения участников.
 
+Формы и порядок записи для всех пяти обязательных JSONL собраны в инструкции. [Формы ручной разметки](reports/independent-review/records-ru.md)
+
 Для импорта одной записи передай путь к JSON-файлу участника. Параметр `--kind` принимает `manual`, `llm_corrected`, `agent_corrected`, `review` или `final`. Поля описаны в схемах разметки и рецензии. [Схема разметки](schemas/student_annotation.schema.json) · [Схема рецензии](schemas/review.schema.json)
 
 ```powershell
