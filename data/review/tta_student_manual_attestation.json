@@ -1,0 +1,18 @@
+{
+  "record_kind": "student_attestation_about_original_manual_work",
+  "student_id": "devinek1d",
+  "claims": [
+    "alfarra_01",
+    "alfarra_02",
+    "alfarra_03",
+    "alfarra_04",
+    "alfarra_05",
+    "alfarra_06"
+  ],
+  "attestation": "Данис сообщил, что записал вердикты и блоки доказательств до просмотра предложений помощника.",
+  "recorded_by": "assistant",
+  "original_rows_verified_against_later_source_review": false,
+  "original_manual_human_minutes": null,
+  "later_source_review_file": "data/review/tta_student_review.jsonl",
+  "later_source_review_minutes_not_reused": true
+}
