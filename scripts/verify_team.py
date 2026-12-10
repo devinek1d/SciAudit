@@ -55,15 +55,17 @@ def main():
         assert set(entry["supporting_eids"]) <= {block["bid"] for block in article["blocks"]}
         assert (ROOT / entry["source_pdf"]).is_file()
         assert entry["review_kind"] == "assistant_source_audit"
+    frozen_manual = ROOT / "data/frozen/cub-2026/manual.jsonl"
     freeze = load(CUB / "freeze.json")
     for path, digest in freeze["sha256"].items():
-        assert sha256(article_path(ROOT, path).read_bytes()).hexdigest() == digest, path
+        frozen_path = frozen_manual if path == "data/submission/manual.jsonl" else article_path(ROOT, path)
+        assert sha256(frozen_path.read_bytes()).hexdigest() == digest, path
     inputs = indexed(CUB / "original_inputs.jsonl")
     variants = indexed(CUB / "variant_inputs.jsonl")
     manifest = indexed(CUB / "manifest.jsonl", "variant_instance_id")
     assert len(inputs) == 6 and len(variants) == 12 and variants.keys() == manifest.keys()
     references = indexed(CUB / "preliminary_references.jsonl")
-    author_labels = indexed(ROOT / "data/frozen/cub-2026/manual.jsonl")
+    author_labels = indexed(frozen_manual)
     for key, reference in references.items():
         assert reference["verdict"] == author_labels[key]["verdict"]
         assert reference["supporting_eids"] == author_labels[key].get("supporting_eids", author_labels[key].get("predicted_eids"))

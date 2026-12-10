@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -17,6 +18,8 @@ REQUIRED = [
     "data/submission/llm_raw_cub.jsonl", "data/submission/agent_raw_cub.jsonl",
     "data/submission/llm_corrected_cub.jsonl", "data/submission/agent_corrected_cub.jsonl",
     "data/robustness-cub/original_inputs.jsonl", "data/robustness-cub/variant_inputs.jsonl",
+    "data/robustness-cub/manifest.jsonl", "data/robustness-cub/baseline_raw.jsonl",
+    "data/robustness-cub/agent_raw.jsonl",
     "data/submission/llm_raw.jsonl", "data/submission/agent_raw.jsonl",
     "data/robustness/inputs.jsonl", "data/robustness/manifest.jsonl",
     "data/robustness/predictions.jsonl", "data/robustness/original_predictions.jsonl",
@@ -34,12 +37,29 @@ REQUIRED = [
 DIRECTORIES = [
     "schemas", "logs/baseline-local-02", "logs/agent-local-01",
     "data/submission/llm_raw_cub", "data/submission/agent_raw_cub",
-    "data/robustness-cub/agent_raw", "data/robustness-cub/llm_raw",
+    "data/robustness-cub/agent_raw", "data/robustness-cub/baseline_raw",
 ]
 HUMAN_FILES = (
     "manual.jsonl", "llm_corrected.jsonl", "agent_corrected.jsonl",
     "reviews.jsonl", "final_annotations.jsonl",
 )
+
+
+def tta_robustness_logs():
+    """Select TTA logs from the historical run, never the ResNet cases."""
+    for folder, filename in (
+        ("robustness-original-02", "original_inputs.jsonl"),
+        ("robustness-agent-03", "variant_inputs.jsonl"),
+    ):
+        index = (Path("data/robustness") / filename).read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate((line for line in index if line.strip()), 1):
+            if json.loads(line)["paper_id"] != "pmlr-v235-alfarra24a":
+                continue
+            for suffix in (
+                "search.jsonl", "draft-request.jsonl", "draft-response.json",
+                "verify-request.jsonl", "verify-response.json",
+            ):
+                yield Path("logs") / folder / f"{number:03d}-{suffix}"
 
 
 def main():
@@ -54,6 +74,7 @@ def main():
             [sys.executable, "scripts/check_submission.py", "--data-dir", str(submission)], check=True
         )
     files = {Path(name) for name in REQUIRED}
+    files.update(tta_robustness_logs())
     files.update(submission / name for name in HUMAN_FILES if (submission / name).is_file())
     for name in DIRECTORIES:
         directory = Path(name)
