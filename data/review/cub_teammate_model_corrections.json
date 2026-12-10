@@ -1,0 +1,263 @@
+{
+  "review_kind": "teammate_review_of_cub_model_outputs",
+  "reviewer_role": "CUB teammate",
+  "provenance": "Данис передал решения напарника на скриншоте и подтвердил их от его имени. Помощник перенёс решения в машиночитаемый вид и сверил изменения с исходными ответами.",
+  "total_human_minutes": 93,
+  "minutes_scope": "combined_total_for_all_12_cub_model_responses_reported_by_team_leader",
+  "per_claim_minutes": null,
+  "per_method_minutes": null,
+  "responses": [
+    {
+      "instance_id": "cub_01",
+      "method": "baseline",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b013"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b013"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": []
+      },
+      "rationale_short": "Строка DRUID test полностью подтверждает ответ."
+    },
+    {
+      "instance_id": "cub_01",
+      "method": "agent",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b013"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b013"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": []
+      },
+      "rationale_short": "Все числа подтверждает таблица 1."
+    },
+    {
+      "instance_id": "cub_02",
+      "method": "baseline",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b079",
+        "b080",
+        "b012"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b079",
+        "b080"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": [
+          "b012"
+        ]
+      },
+      "rationale_short": "b012 описывает выбор моделей, но не содержит результатов измерения запоминания."
+    },
+    {
+      "instance_id": "cub_02",
+      "method": "agent",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b079",
+        "b080",
+        "b012",
+        "b073"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b079",
+        "b080"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": [
+          "b012",
+          "b073"
+        ]
+      },
+      "rationale_short": "b012 и b073 дают дополнительный контекст, но не нужны для чисел."
+    },
+    {
+      "instance_id": "cub_03",
+      "method": "baseline",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b042",
+        "b097"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b042"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": [
+          "b097"
+        ]
+      },
+      "rationale_short": "b097 содержит промпты, а не результаты анализа Парето."
+    },
+    {
+      "instance_id": "cub_03",
+      "method": "agent",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b041",
+        "b042",
+        "b097"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b042"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": [
+          "b041",
+          "b097"
+        ]
+      },
+      "rationale_short": "b041 объясняет метод анализа, а таблица 3 уже содержит нужные определения и числа; b097 не нужен."
+    },
+    {
+      "instance_id": "cub_04",
+      "method": "baseline",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b047",
+        "b048"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b028",
+        "b047",
+        "b048"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [
+          "b028"
+        ],
+        "remove_eids": []
+      },
+      "rationale_short": "b028 уточняет, что анализ ограничен семейством моделей Qwen."
+    },
+    {
+      "instance_id": "cub_04",
+      "method": "agent",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b048",
+        "b047"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b028",
+        "b047",
+        "b048"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [
+          "b028"
+        ],
+        "remove_eids": []
+      },
+      "rationale_short": "Таблица и вывод верны; b028 уточняет область применимости корреляций."
+    },
+    {
+      "instance_id": "cub_05",
+      "method": "baseline",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b035"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b035",
+        "b066"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [
+          "b066"
+        ],
+        "remove_eids": []
+      },
+      "rationale_short": "b066 дополняет вывод авторов результатами экспериментов, включая исключения."
+    },
+    {
+      "instance_id": "cub_05",
+      "method": "agent",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b035"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b035",
+        "b066"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [
+          "b066"
+        ],
+        "remove_eids": []
+      },
+      "rationale_short": "b066 позволяет проверить характер тенденции и её исключения."
+    },
+    {
+      "instance_id": "cub_06",
+      "method": "baseline",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b110"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b110"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": []
+      },
+      "rationale_short": "Все три числа приведены в b110."
+    },
+    {
+      "instance_id": "cub_06",
+      "method": "agent",
+      "raw_verdict": "warranted",
+      "raw_eids": [
+        "b110"
+      ],
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b110"
+      ],
+      "changes_from_raw": {
+        "verdict_changed": false,
+        "add_eids": [],
+        "remove_eids": []
+      },
+      "rationale_short": "Все указанные вычислительные и финансовые затраты подтверждаются."
+    }
+  ]
+}
