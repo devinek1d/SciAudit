@@ -6,13 +6,15 @@ This project compares a full-paper, single-pass language-model baseline with an 
 
 The course submission files are the [Russian PDF report](output/submission/SciAudit-report-ru.pdf) and [Russian PowerPoint presentation](output/submission/SciAudit-defense-ru.pptx). The comparison covers Alfarra and CUB. The separate held-out evaluation is absent from this submission. The [submission checklist](reports/submission-checklist-ru.md) records the current status and the remaining participant actions.
 
+Start with the [review guide (Russian)](reports/review-guide-ru.md). The canonical [baseline](data/submission/llm_raw.jsonl) and [agent](data/submission/agent_raw.jsonl) each contain 12 unchanged team predictions. The team [robustness inputs](data/robustness/inputs.jsonl) and [saved agent predictions](data/robustness/predictions.jsonl) include Alfarra and CUB only. Historical runs are retained outside the final team dataset.
+
 ## Data and runs
 
 | Dataset | Inputs | Predictions and logs |
 | --- | --- | --- |
-| Alfarra et al., main team article on TTA | [Six claims](data/submission/inputs.jsonl) | [Baseline](data/submission/llm_raw.jsonl), [agent](data/submission/agent_raw.jsonl), [baseline logs](logs/baseline-local-02/), [agent logs](logs/agent-local-01/) |
+| Alfarra et al., main team article on TTA | [Team inputs; filter alfarra_*](data/submission/inputs.jsonl) | [Baseline](data/submission/llm_raw.jsonl), [agent](data/submission/agent_raw.jsonl), [baseline logs](logs/baseline-local-02/), [agent logs](logs/agent-local-01/) |
 | Hagström et al., CUB | [Six CUB claims](data/robustness-cub/original_inputs.jsonl) | [Baseline](data/submission/llm_raw_cub.jsonl), [agent](data/submission/agent_raw_cub.jsonl), [robustness](data/robustness-cub/) |
-| Robustness logs, including Alfarra runs | [Original inputs](data/robustness/original_inputs.jsonl), [16 variants](data/robustness/variant_inputs.jsonl), [pairing manifest](data/robustness/manifest.jsonl), [rerun freeze](data/holdout/freeze.json) | [Original logs](logs/robustness-original-02/), [variant logs](logs/robustness-agent-03/) |
+| Robustness logs, including Alfarra runs | [Original inputs](data/robustness/original_inputs.jsonl), [16 variants](data/robustness/variant_inputs.jsonl), [historical pairing manifest](data/frozen/qwen-2026/robustness-manifest.jsonl), [rerun freeze](data/holdout/freeze.json) | [Original logs](logs/robustness-original-02/), [variant logs](logs/robustness-agent-03/) |
 
 The [source audit and cross-review worksheet](reports/cross-review.md) covers both team articles. The [Alfarra prediction review](reports/prediction-review.md) lists proposed corrections. The reference files used for the experiments are preliminary. Independent review, human times and jointly agreed annotations have yet to be recorded.
 
@@ -23,8 +25,8 @@ Use Python 3.12 and run from the repository root. Install the validator with `py
 Start the local model using the pinned weights and llama.cpp command in the [run instructions](scripts/run_baseline.md). The following examples use fresh paths so the submitted logs and answers remain available.
 
 ```powershell
-python run.py --method baseline --input data/submission/inputs.jsonl --output tmp/replay/alfarra-baseline.jsonl --logs tmp/replay/alfarra-baseline --model qwen3.5-0.8b-q4-k-m --endpoint http://127.0.0.1:8791/v1/chat/completions --constrain-json
-python run_agent.py --input data/submission/inputs.jsonl --output tmp/replay/alfarra-agent.jsonl --logs tmp/replay/alfarra-agent
+python run.py --method baseline --input data/frozen/qwen-2026/alfarra_inputs.jsonl --output tmp/replay/alfarra-baseline.jsonl --logs tmp/replay/alfarra-baseline --model qwen3.5-0.8b-q4-k-m --endpoint http://127.0.0.1:8791/v1/chat/completions --constrain-json
+python run.py --method agent --input data/frozen/qwen-2026/alfarra_inputs.jsonl --output tmp/replay/alfarra-agent.jsonl --logs tmp/replay/alfarra-agent
 python run_agent.py --input data/robustness/original_inputs.jsonl --output tmp/replay/robustness-original.jsonl --logs tmp/replay/robustness-original
 python run_agent.py --input data/robustness/variant_inputs.jsonl --output tmp/replay/robustness-variants.jsonl --logs tmp/replay/robustness-variants
 ```

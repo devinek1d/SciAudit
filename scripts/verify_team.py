@@ -63,10 +63,10 @@ def main():
     manifest = indexed(CUB / "manifest.jsonl", "variant_instance_id")
     assert len(inputs) == 6 and len(variants) == 12 and variants.keys() == manifest.keys()
     references = indexed(CUB / "preliminary_references.jsonl")
-    author_labels = indexed(SUBMISSION / "manual.jsonl")
+    author_labels = indexed(ROOT / "data/frozen/cub-2026/manual.jsonl")
     for key, reference in references.items():
         assert reference["verdict"] == author_labels[key]["verdict"]
-        assert reference["supporting_eids"] == author_labels[key]["predicted_eids"]
+        assert reference["supporting_eids"] == author_labels[key].get("supporting_eids", author_labels[key].get("predicted_eids"))
     for key, variant in variants.items():
         entry = manifest[key]
         original = inputs[entry["source_instance_id"]]
@@ -108,7 +108,7 @@ def main():
     cub_final = indexed(SUBMISSION / "agent_raw_cub.jsonl")
     cub_drafts = {key: prediction(SUBMISSION / "agent_raw_cub" / f"{key}-draft-response.json")
                   for key in cub_final}
-    qwen_final = indexed(SUBMISSION / "agent_raw.jsonl")
+    qwen_final = indexed(ROOT / "data/frozen/qwen-2026/agent_raw.jsonl")
     qwen_drafts = {key: prediction(ROOT / "logs/agent-local-01" / f"{n:03d}-draft-response.json")
                    for n, key in enumerate(qwen_final, 1)}
     all_refs = indexed(ROOT / "data/robustness/preliminary_references.jsonl")

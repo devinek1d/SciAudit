@@ -14,6 +14,12 @@ DATA = Path("data")
 HOLDOUT = DATA / "holdout"
 ROBUSTNESS = DATA / "robustness"
 SUBMISSION = DATA / "submission"
+FROZEN = DATA / "frozen" / "qwen-2026"
+FROZEN_FILES = {
+    "run.py": FROZEN / "run.py",
+    "run_agent.py": FROZEN / "run_agent.py",
+    "data/robustness/manifest.jsonl": FROZEN / "robustness-manifest.jsonl",
+}
 LOGS = Path("logs")
 SCHEMA = json.loads(Path("schemas/prediction.schema.json").read_bytes())
 
@@ -32,14 +38,14 @@ def indexed(path, key="instance_id"):
 def verify_inputs():
     freeze = load(HOLDOUT / "freeze.json")
     for filename, digest in freeze["sha256"].items():
-        assert sha256(Path(filename).read_bytes()).hexdigest() == digest, f"Changed file: {filename}"
+        assert sha256(FROZEN_FILES.get(filename, Path(filename)).read_bytes()).hexdigest() == digest, f"Changed file: {filename}"
     earlier = load(HOLDOUT / "freeze-before-cache-fix.json")
     assert all(earlier[key] == freeze[key] for key in ("model", "runtime", "weights_sha256", "settings"))
     changed = {path for path, digest in earlier["sha256"].items() if freeze["sha256"][path] != digest}
     assert changed == {"run_agent.py", *(path for path in changed if path.startswith("data/robustness/papers/"))}
     originals = indexed(ROBUSTNESS / "original_inputs.jsonl")
     cases = indexed(ROBUSTNESS / "variant_inputs.jsonl")
-    manifest = indexed(ROBUSTNESS / "manifest.jsonl", "variant_instance_id")
+    manifest = indexed(FROZEN / "robustness-manifest.jsonl", "variant_instance_id")
     assert len(originals) == 8 and len(cases) == 16 and cases.keys() == manifest.keys()
     by_original = Counter()
     for variant_id, entry in manifest.items():
@@ -210,11 +216,11 @@ def main():
         holdout, model, "holdout-baseline-01", HOLDOUT / "llm_raw.jsonl", False
     )
     development_baseline, _, _ = audit_run(
-        development, model, "baseline-local-02", SUBMISSION / "llm_raw.jsonl", False
+        development, model, "baseline-local-02", FROZEN / "llm_raw.jsonl", False
     )
     agent, agent_invalid, _ = audit_run(holdout, model, "holdout-agent-01", HOLDOUT / "agent_raw.jsonl", True)
     development_agent, dev_invalid, _ = audit_run(
-        development, model, "agent-local-01", SUBMISSION / "agent_raw.jsonl", True
+        development, model, "agent-local-01", FROZEN / "agent_raw.jsonl", True
     )
     modified, variant_invalid, _ = audit_run(
         variants, model, "robustness-agent-03", ROBUSTNESS / "agent_raw.jsonl", True

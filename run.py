@@ -1,8 +1,10 @@
-"""Run the single-pass SciAudit baseline against a Chat Completions endpoint."""
+"""Run the single-pass SciAudit baseline or the evidence-checking agent."""
 
 import argparse
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -79,17 +81,32 @@ def predict(endpoint, request, api_key, response_path):
     return json.loads(raw)["choices"][0]["message"]["content"]
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", choices=["baseline"], required=True)
+    parser.add_argument("--method", choices=["baseline", "agent"], required=True)
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--logs", required=True, type=Path)
-    parser.add_argument("--model", default=os.getenv("SCIAUDIT_MODEL") or DEFAULT_MODEL)
-    parser.add_argument("--endpoint", default=os.getenv("SCIAUDIT_ENDPOINT") or OPENAI_ENDPOINT)
+    parser.add_argument("--logs", type=Path, help="Defaults to <output stem>-logs beside the output.")
+    parser.add_argument("--model", default=os.getenv("SCIAUDIT_MODEL"))
+    parser.add_argument("--endpoint", default=os.getenv("SCIAUDIT_ENDPOINT"))
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--constrain-json", action="store_true", help="Enable endpoint JSON-schema decoding.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.logs is None:
+        args.logs = args.output.with_name(f"{args.output.stem}-logs")
+    if args.method == "agent":
+        if args.prepare_only:
+            parser.error("--prepare-only is available for baseline only.")
+        command = [
+            sys.executable, str(Path(__file__).with_name("run_agent.py")),
+            "--input", str(args.input), "--output", str(args.output), "--logs", str(args.logs),
+        ]
+        for option, value in (("--model", args.model), ("--endpoint", args.endpoint)):
+            if value:
+                command.extend((option, value))
+        return subprocess.run(command, check=False).returncode
+    args.model = args.model or DEFAULT_MODEL
+    args.endpoint = args.endpoint or OPENAI_ENDPOINT
     api_key = os.getenv("SCIAUDIT_API_KEY")
     if not args.prepare_only and args.endpoint == OPENAI_ENDPOINT:
         api_key = api_key or os.getenv("OPENAI_API_KEY")
@@ -147,4 +164,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

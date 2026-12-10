@@ -64,6 +64,10 @@ For `alfarra_03`, paraphrasing led the agent to cite the introductory definition
 
 A cache bug in the first Qwen robustness run reused original blocks when a formatted article shared their paper ID. We fixed the cache key and repeated the runs. Verification now checks the actual retrieved blocks against the article version at the recorded path. [Variant pairs and original IDs](../data/robustness/manifest.jsonl) · [CUB detail](cub-report-section.md)
 
+### Scope of the current submission
+
+Alfarra (TTA) is the main paper and CUB is the second team paper. Archived ResNet experiments are not part of this submission and do not close its held-out requirement. The submission robustness files pair 12 team claims with 24 saved agent predictions. Their references and variant confirmations are not final; the tables above report preliminary agreement.
+
 ## Reproducibility and review status
 
 The repository includes both runners, the frozen inputs, the saved model outputs and the code that recomputes these tables. It also records the source audit separately from peer review. The final comparison covers the two team articles. A separate held-out evaluation is absent from this submission. Independent reviewer decisions, human review times and reconciled `final_annotations.jsonl` are pending. With the current reference sets, the second pass does not improve the observed verdict or exact-citation metrics.
