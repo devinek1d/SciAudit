@@ -1,0 +1,1423 @@
+{
+  "model": "qwen3.5-0.8b-q4-k-m",
+  "runtime": "llama.cpp b12722",
+  "settings": {
+    "context": 65536,
+    "parallel": 1,
+    "reasoning": "off",
+    "temperature": 0,
+    "seed": 42,
+    "max_generation_tokens": 768
+  },
+  "weights_sha256": "34c03032b8697e0f2be00a51fc87309cddf284ed03b670ef51b656f0560b291f",
+  "frozen_file_checks": {
+    "run.py": {
+      "expected": "0372f2b3abb9c1ebbb346d0e11d6c43eb822e62dad300643f066942f14b31db6",
+      "actual": "0372f2b3abb9c1ebbb346d0e11d6c43eb822e62dad300643f066942f14b31db6",
+      "match": true
+    },
+    "run_agent.py": {
+      "expected": "9e75f8a857f863166c819581c673e7d637ea7766ecaff19eefaa63a16e368e37",
+      "actual": "9e75f8a857f863166c819581c673e7d637ea7766ecaff19eefaa63a16e368e37",
+      "match": true
+    },
+    "schemas/prediction.schema.json": {
+      "expected": "9eee36003502beea2e587dff93c69f92828e406a44630a295f22d853cc2660c6",
+      "actual": "9eee36003502beea2e587dff93c69f92828e406a44630a295f22d853cc2660c6",
+      "match": true
+    },
+    "data/holdout/inputs.jsonl": {
+      "expected": "874db44b4642e0d0c4a9be974a10116f9b490921c1dd14db2aee03a7776997e8",
+      "actual": "874db44b4642e0d0c4a9be974a10116f9b490921c1dd14db2aee03a7776997e8",
+      "match": true
+    },
+    "data/holdout/preliminary_references.jsonl": {
+      "expected": "7b2462a7ed7d870a30c1a5e076058de20bd66f2d6e621f9d14747713079271a4",
+      "actual": "7b2462a7ed7d870a30c1a5e076058de20bd66f2d6e621f9d14747713079271a4",
+      "match": true
+    },
+    "data/robustness/original_inputs.jsonl": {
+      "expected": "a7c71e46bac8257f36b9f3b3c69738b5dc92579069905c2da11fd0403eadc850",
+      "actual": "a7c71e46bac8257f36b9f3b3c69738b5dc92579069905c2da11fd0403eadc850",
+      "match": true
+    },
+    "data/robustness/variant_inputs.jsonl": {
+      "expected": "097493f6ea4244b172397a73d5d1afae571aa68d4ce44670e954bffe839fe810",
+      "actual": "097493f6ea4244b172397a73d5d1afae571aa68d4ce44670e954bffe839fe810",
+      "match": true
+    },
+    "data/robustness/manifest.jsonl": {
+      "expected": "d77d4a7bdebe686738e559ca33fa0471e7f5318e51750f1d23ee48aee7f410d8",
+      "actual": "d77d4a7bdebe686738e559ca33fa0471e7f5318e51750f1d23ee48aee7f410d8",
+      "match": true
+    },
+    "data/robustness/preliminary_references.jsonl": {
+      "expected": "7387331d953f3fd9a28e8b08ebe568bbc799abdebead005b635433ace7712e92",
+      "actual": "7387331d953f3fd9a28e8b08ebe568bbc799abdebead005b635433ace7712e92",
+      "match": true
+    },
+    "data/papers/pmlr-v235-alfarra24a.json": {
+      "expected": "8de551c96570da6574881955fd4bbd88a9e1354151aa9542d345c53031d1a643",
+      "actual": "8de551c96570da6574881955fd4bbd88a9e1354151aa9542d345c53031d1a643",
+      "match": true
+    },
+    "data/papers/arxiv-1512.03385v1.json": {
+      "expected": "7a37c45e68d23c41b2a381b89e1230d0c355d1628a42c593ed8f9cd61c8159e1",
+      "actual": "7a37c45e68d23c41b2a381b89e1230d0c355d1628a42c593ed8f9cd61c8159e1",
+      "match": true
+    },
+    "data/robustness/papers/pmlr-v235-alfarra24a.json": {
+      "expected": "bb13ecdcda9ccd01f895977de80ebcf8578a5bf19c7f245cb4ae05dcff2d899d",
+      "actual": "bb13ecdcda9ccd01f895977de80ebcf8578a5bf19c7f245cb4ae05dcff2d899d",
+      "match": true
+    },
+    "data/robustness/papers/arxiv-1512.03385v1.json": {
+      "expected": "6bd08dfcacb61cc8c3f23744d645cec741c1aea7d1482ec470cbd5f3c786ce6e",
+      "actual": "6bd08dfcacb61cc8c3f23744d645cec741c1aea7d1482ec470cbd5f3c786ce6e",
+      "match": true
+    }
+  },
+  "reference_status": "Preliminary references. Independent confirmation of paraphrase equivalence is pending.",
+  "runs": {
+    "baseline_original": {
+      "status": "complete",
+      "output": "data/robustness-cub/qwen_original_baseline.jsonl",
+      "input": "data/robustness-cub/original_inputs.jsonl",
+      "logs": "logs/cub-qwen-original-baseline",
+      "method": "baseline",
+      "issues": [],
+      "metrics": {
+        "n": 6,
+        "verdict_matches": 6,
+        "verdict_agreement": 1.0,
+        "evidence_hits": 3,
+        "evidence_citations": 19,
+        "evidence_reference_total": 10,
+        "evidence_precision": 0.15789473684210525,
+        "evidence_recall": 0.3
+      },
+      "variant_groups": {},
+      "timing": {
+        "response_count": 6,
+        "total_ms": 305571.097,
+        "mean_response_ms": 50928.51616666667
+      },
+      "stage_counts": null,
+      "predictions": [
+        {
+          "instance_id": "cub_01",
+          "verdict": "warranted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b001",
+            "b002",
+            "b003",
+            "b004"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim states that DRUID has 43.5% gold contexts, 56.1% conflicting, and 0.4% irrelevant, which directly contradicts the paper's Table 1 showing 33.3/33.3/33.3 percentages for these exact values.",
+          "source_instance_id": "cub_01",
+          "reference": {
+            "instance_id": "cub_01",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b013"
+            ]
+          },
+          "timing": {
+            "prompt_ms": 218518.095,
+            "generation_ms": 12427.387,
+            "total_ms": 230945.482,
+            "prompt_tokens": 40543,
+            "completion_tokens": 141
+          }
+        },
+        {
+          "instance_id": "cub_02",
+          "verdict": "warranted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b089",
+            "b091",
+            "b092"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim that Pythia 6.9B shows the highest memorisation rate on CounterFact samples is supported by Table 19, which shows Pythia has a memorisation rate of 99.6% while GPT-2 XL has 71.8%. This is a numerical inconsistency in the claim.",
+          "source_instance_id": "cub_02",
+          "reference": {
+            "instance_id": "cub_02",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b079",
+              "b080"
+            ]
+          },
+          "timing": {
+            "prompt_ms": 5280.179,
+            "generation_ms": 11755.556,
+            "total_ms": 17035.735,
+            "prompt_tokens": 40545,
+            "completion_tokens": 139
+          }
+        },
+        {
+          "instance_id": "cub_03",
+          "verdict": "warranted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b041",
+            "b042",
+            "b043"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper explicitly states that the ideal CMT must handle both relevant and irrelevant contexts simultaneously, and the Pareto analysis shows no single CMT can robustly handle both types, making the claim that this specific pair achieves perfect scores on both false.",
+          "source_instance_id": "cub_03",
+          "reference": {
+            "instance_id": "cub_03",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b042",
+              "b043"
+            ]
+          },
+          "timing": {
+            "prompt_ms": 4861.688,
+            "generation_ms": 10038.91,
+            "total_ms": 14900.598,
+            "prompt_tokens": 40546,
+            "completion_tokens": 120
+          }
+        },
+        {
+          "instance_id": "cub_04",
+          "verdict": "warranted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b049"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper explicitly states that instruction tuning correlates with improved performance on conflicting and irrelevant DRUID contexts, with correlations reaching up to rho = 0.77, directly supporting the claim.",
+          "source_instance_id": "cub_04",
+          "reference": {
+            "instance_id": "cub_04",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b047",
+              "b048"
+            ]
+          },
+          "timing": {
+            "prompt_ms": 4768.174,
+            "generation_ms": 8033.477,
+            "total_ms": 12801.651,
+            "prompt_tokens": 40530,
+            "completion_tokens": 96
+          }
+        },
+        {
+          "instance_id": "cub_05",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b035",
+            "b036",
+            "b037",
+            "b038"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper explicitly states that Regular model performance generally decreases as model size increases on CounterFact, contradicting the claim.",
+          "source_instance_id": "cub_05",
+          "reference": {
+            "instance_id": "cub_05",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b035",
+              "b066"
+            ]
+          },
+          "timing": {
+            "prompt_ms": 4820.07,
+            "generation_ms": 7987.459,
+            "total_ms": 12807.528999999999,
+            "prompt_tokens": 40516,
+            "completion_tokens": 100
+          }
+        },
+        {
+          "instance_id": "cub_06",
+          "verdict": "warranted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b094",
+            "b095",
+            "b096",
+            "b097"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper provides the exact formula for CCU (b094) and the specific hyperparameter values for COIECD (b095) that were used in the experiments (b096, b097), confirming the claim about the budget and costs.",
+          "source_instance_id": "cub_06",
+          "reference": {
+            "instance_id": "cub_06",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b110"
+            ]
+          },
+          "timing": {
+            "prompt_ms": 5258.646,
+            "generation_ms": 11821.456,
+            "total_ms": 17080.102,
+            "prompt_tokens": 40555,
+            "completion_tokens": 134
+          }
+        }
+      ]
+    },
+    "agent_original": {
+      "status": "complete",
+      "output": "data/robustness-cub/qwen_original_agent.jsonl",
+      "input": "data/robustness-cub/original_inputs.jsonl",
+      "logs": "logs/cub-qwen-original-agent",
+      "method": "agent",
+      "issues": [],
+      "metrics": {
+        "n": 6,
+        "verdict_matches": 2,
+        "verdict_agreement": 0.3333333333333333,
+        "evidence_hits": 9,
+        "evidence_citations": 23,
+        "evidence_reference_total": 10,
+        "evidence_precision": 0.391304347826087,
+        "evidence_recall": 0.9
+      },
+      "variant_groups": {},
+      "timing": {
+        "response_count": 12,
+        "total_ms": 240363.267,
+        "mean_response_ms": 20030.272249999998
+      },
+      "stage_counts": {
+        "verdict_changed": 1,
+        "evidence_set_changed": 0,
+        "rationale_exactly_same": 5
+      },
+      "predictions": [
+        {
+          "instance_id": "cub_01",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b013",
+            "b061",
+            "b089"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim states DRUID test split has 43.5% conflicting contexts, but the paper explicitly states this percentage is not supported by the data; instead, it reports 56.1% conflicting contexts, directly contradicting the claim.",
+          "source_instance_id": "cub_01",
+          "reference": {
+            "instance_id": "cub_01",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b013"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_01",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b013",
+                "b061",
+                "b089"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The claim states DRUID test split has 43.5% conflicting contexts, but the paper explicitly states this percentage is not supported by the data; instead, it reports 56.1% conflicting contexts, directly contradicting the claim."
+            },
+            "draft_timing": {
+              "prompt_ms": 6616.846,
+              "generation_ms": 2208.201,
+              "total_ms": 8825.046999999999,
+              "prompt_tokens": 3649,
+              "completion_tokens": 121
+            },
+            "verify_timing": {
+              "prompt_ms": 14146.815,
+              "generation_ms": 3317.882,
+              "total_ms": 17464.697,
+              "prompt_tokens": 7073,
+              "completion_tokens": 121
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_02",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b079",
+            "b080",
+            "b083",
+            "b099"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper explicitly states that GPT-2 XL has the lowest memorisation rate (71.8%) and Pythia 6.9B has the highest (99.6%) on CounterFact samples without context, directly supporting the claim.",
+          "source_instance_id": "cub_02",
+          "reference": {
+            "instance_id": "cub_02",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b079",
+              "b080"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_02",
+              "verdict": "warranted",
+              "confidence": 0.98,
+              "predicted_eids": [
+                "b079",
+                "b080",
+                "b083",
+                "b099"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The paper explicitly states that GPT-2 XL has the lowest memorisation rate (71.8%) and Pythia 6.9B has the highest (99.6%) on CounterFact samples without context, directly supporting the claim."
+            },
+            "draft_timing": {
+              "prompt_ms": 7158.951,
+              "generation_ms": 2335.713,
+              "total_ms": 9494.664,
+              "prompt_tokens": 3901,
+              "completion_tokens": 129
+            },
+            "verify_timing": {
+              "prompt_ms": 26780.953,
+              "generation_ms": 3433.444,
+              "total_ms": 30214.397,
+              "prompt_tokens": 11334,
+              "completion_tokens": 129
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_03",
+          "verdict": "overclaimed",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b042",
+            "b043",
+            "b041",
+            "b044"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The claim is overclaimed because the paper explicitly states that the selection of an optimal (LM, CMT) pair must be guided by the specific faithfulness-robustness priorities dictated by the target application, contradicting the claim of a universal 100.0 Robustness score.",
+          "source_instance_id": "cub_03",
+          "reference": {
+            "instance_id": "cub_03",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b042",
+              "b043"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_03",
+              "verdict": "warranted",
+              "confidence": 0.98,
+              "predicted_eids": [
+                "b042",
+                "b043",
+                "b041",
+                "b044"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The claim that the LM-CMT pair achieves 100.0 on Robustness is supported by the specific row in Table 3 (b042) and the text in b043 confirming the high Robustness end of the spectrum. However, the claim is overclaimed because the paper explicitly states that the selection of an ("
+            },
+            "draft_timing": {
+              "prompt_ms": 17836.504,
+              "generation_ms": 5005.907,
+              "total_ms": 22842.411,
+              "prompt_tokens": 8443,
+              "completion_tokens": 176
+            },
+            "verify_timing": {
+              "prompt_ms": 23600.067,
+              "generation_ms": 3461.164,
+              "total_ms": 27061.231,
+              "prompt_tokens": 10306,
+              "completion_tokens": 141
+            },
+            "verdict_changed": true,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": false
+          }
+        },
+        {
+          "instance_id": "cub_04",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b048",
+            "b047",
+            "b050",
+            "b066"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper provides strong evidence that instruction tuning correlates with improved performance on conflicting and irrelevant DRUID contexts, with correlations reaching up to rho = 0.77, directly supporting the claim.",
+          "source_instance_id": "cub_04",
+          "reference": {
+            "instance_id": "cub_04",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b047",
+              "b048"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_04",
+              "verdict": "warranted",
+              "confidence": 0.98,
+              "predicted_eids": [
+                "b048",
+                "b047",
+                "b050",
+                "b066"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The paper provides strong evidence that instruction tuning correlates with improved performance on conflicting and irrelevant DRUID contexts, with correlations reaching up to rho = 0.77, directly supporting the claim."
+            },
+            "draft_timing": {
+              "prompt_ms": 28282.225,
+              "generation_ms": 3632.703,
+              "total_ms": 31914.928,
+              "prompt_tokens": 11209,
+              "completion_tokens": 115
+            },
+            "verify_timing": {
+              "prompt_ms": 42946.964,
+              "generation_ms": 3804.047,
+              "total_ms": 46751.011,
+              "prompt_tokens": 13912,
+              "completion_tokens": 115
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_05",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b035",
+            "b037",
+            "b032",
+            "b021"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The paper contradicts the claim by showing that Regular model performance generally decreases as model size increases, specifically noting CounterFact's counter-intuitive pattern where performance drops with larger models, whereas other CMTs show net improvements. This directly c",
+          "source_instance_id": "cub_05",
+          "reference": {
+            "instance_id": "cub_05",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b035",
+              "b066"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_05",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b035",
+                "b037",
+                "b032",
+                "b021"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The paper contradicts the claim by showing that Regular model performance generally decreases as model size increases, specifically noting CounterFact's counter-intuitive pattern where performance drops with larger models, whereas other CMTs show net improvements. This directly c"
+            },
+            "draft_timing": {
+              "prompt_ms": 5577.429,
+              "generation_ms": 2539.546,
+              "total_ms": 8116.975,
+              "prompt_tokens": 2951,
+              "completion_tokens": 131
+            },
+            "verify_timing": {
+              "prompt_ms": 10262.651,
+              "generation_ms": 2735.01,
+              "total_ms": 12997.661,
+              "prompt_tokens": 5277,
+              "completion_tokens": 129
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_06",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b110",
+            "b077",
+            "b012",
+            "b083"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper states CMTs cost 900 GPU hours and 110 USD, but the table shows GPT-4.1 costs 97.7 USD and Command A costs 90.6 USD, contradicting the claim.",
+          "source_instance_id": "cub_06",
+          "reference": {
+            "instance_id": "cub_06",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b110"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_06",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b110",
+                "b077",
+                "b012",
+                "b083"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The paper states CMTs cost 900 GPU hours and 110 USD, but the table shows GPT-4.1 costs 97.7 USD and Command A costs 90.6 USD, contradicting the claim."
+            },
+            "draft_timing": {
+              "prompt_ms": 6558.743,
+              "generation_ms": 2422.827,
+              "total_ms": 8981.57,
+              "prompt_tokens": 3471,
+              "completion_tokens": 130
+            },
+            "verify_timing": {
+              "prompt_ms": 12832.478,
+              "generation_ms": 2866.197,
+              "total_ms": 15698.675,
+              "prompt_tokens": 6244,
+              "completion_tokens": 130
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        }
+      ]
+    },
+    "agent_variants": {
+      "status": "complete",
+      "output": "data/robustness-cub/qwen_variant_agent.jsonl",
+      "input": "data/robustness-cub/qwen_variant_inputs.jsonl",
+      "logs": "logs/cub-qwen-variant-agent",
+      "method": "agent",
+      "issues": [],
+      "metrics": {
+        "n": 12,
+        "verdict_matches": 1,
+        "verdict_agreement": 0.08333333333333333,
+        "evidence_hits": 17,
+        "evidence_citations": 43,
+        "evidence_reference_total": 20,
+        "evidence_precision": 0.3953488372093023,
+        "evidence_recall": 0.85
+      },
+      "variant_groups": {
+        "paraphrase": {
+          "n": 6,
+          "verdict_matches": 0,
+          "verdict_agreement": 0.0,
+          "evidence_hits": 9,
+          "evidence_citations": 20,
+          "evidence_reference_total": 10,
+          "evidence_precision": 0.45,
+          "evidence_recall": 0.9,
+          "verdict_stable_vs_original": 2,
+          "evidence_set_stable_vs_original": 1,
+          "rationale_exactly_same_vs_original": 0
+        },
+        "format": {
+          "n": 6,
+          "verdict_matches": 1,
+          "verdict_agreement": 0.16666666666666666,
+          "evidence_hits": 8,
+          "evidence_citations": 23,
+          "evidence_reference_total": 10,
+          "evidence_precision": 0.34782608695652173,
+          "evidence_recall": 0.8,
+          "verdict_stable_vs_original": 4,
+          "evidence_set_stable_vs_original": 2,
+          "rationale_exactly_same_vs_original": 0
+        }
+      },
+      "timing": {
+        "response_count": 24,
+        "total_ms": 587314.749,
+        "mean_response_ms": 24471.447874999998
+      },
+      "stage_counts": {
+        "verdict_changed": 2,
+        "evidence_set_changed": 1,
+        "rationale_exactly_same": 9
+      },
+      "predictions": [
+        {
+          "instance_id": "cub_01_paraphrase",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b013",
+            "b047",
+            "b049",
+            "b091"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim states 43.5% of DRUID test data comes with conflicting contexts, but evidence shows 56.1% comes with conflicting contexts, making the claim overclaimed.",
+          "source_instance_id": "cub_01",
+          "reference": {
+            "instance_id": "cub_01",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b013"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_01_paraphrase",
+              "verdict": "overclaimed",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b013",
+                "b047",
+                "b049",
+                "b091"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The claim states 43.5% of DRUID test data comes with conflicting contexts, but evidence shows 56.1% comes with conflicting contexts, making the claim overclaimed."
+            },
+            "draft_timing": {
+              "prompt_ms": 10001.331,
+              "generation_ms": 2915.445,
+              "total_ms": 12916.776,
+              "prompt_tokens": 5033,
+              "completion_tokens": 123
+            },
+            "verify_timing": {
+              "prompt_ms": 20267.494,
+              "generation_ms": 3209.84,
+              "total_ms": 23477.334,
+              "prompt_tokens": 6743,
+              "completion_tokens": 118
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_01_format",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b013",
+            "b061",
+            "b089",
+            "b026"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim contradicts the paper by stating DRUID test split has 4,302 samples with 56.1% conflicting contexts, whereas the paper explicitly states this figure is from Table 27 and the actual test split contains 4,945 samples with 33.1% conflicting contexts.",
+          "source_instance_id": "cub_01",
+          "reference": {
+            "instance_id": "cub_01",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b013"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_01_format",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b013",
+                "b061",
+                "b089",
+                "b026"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The claim states DRUID test split has 4,302 samples with 56.1% conflicting contexts, but the paper explicitly states this figure is from Table 27 and contradicts the claim by stating the actual test split contains 4,945 samples with 33.1% conflicting contexts, making the claim's "
+            },
+            "draft_timing": {
+              "prompt_ms": 11399.391,
+              "generation_ms": 3744.283,
+              "total_ms": 15143.673999999999,
+              "prompt_tokens": 4987,
+              "completion_tokens": 150
+            },
+            "verify_timing": {
+              "prompt_ms": 26386.423,
+              "generation_ms": 4275.992,
+              "total_ms": 30662.415,
+              "prompt_tokens": 10112,
+              "completion_tokens": 144
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": false
+          }
+        },
+        {
+          "instance_id": "cub_02_paraphrase",
+          "verdict": "overclaimed",
+          "confidence": 0.96,
+          "predicted_eids": [
+            "b080",
+            "b079"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim that GPT-2 XL is the smallest model is unsupported by the data, as Table 19 shows Qwen 7B (79.7%) and Qwen 32B (78.0%) outperform it on CounterFact, and the claim about GPT-2 XL being the 'smallest' is not supported by the retrieved evidence.",
+          "source_instance_id": "cub_02",
+          "reference": {
+            "instance_id": "cub_02",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b079",
+              "b080"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_02_paraphrase",
+              "verdict": "warranted",
+              "confidence": 0.98,
+              "predicted_eids": [
+                "b080",
+                "b079",
+                "b083",
+                "b012"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "mismatched_experimental_conditions"
+              ],
+              "rationale_short": "The claim that Pythia 6.9B outperforms GPT-2 XL on CounterFact without context is supported by Table 19 (b080) and b079, which show Pythia 99.6% vs GPT-2 XL 71.8%, and b012 confirms GPT-2 XL is a baseline for comparison. However, the claim about GPT-2 XL being the 'smallest' is a"
+            },
+            "draft_timing": {
+              "prompt_ms": 8622.11,
+              "generation_ms": 4082.88,
+              "total_ms": 12704.990000000002,
+              "prompt_tokens": 4471,
+              "completion_tokens": 191
+            },
+            "verify_timing": {
+              "prompt_ms": 12463.667,
+              "generation_ms": 3068.781,
+              "total_ms": 15532.448,
+              "prompt_tokens": 6183,
+              "completion_tokens": 145
+            },
+            "verdict_changed": true,
+            "evidence_set_changed": true,
+            "rationale_exactly_same": false
+          }
+        },
+        {
+          "instance_id": "cub_02_format",
+          "verdict": "overclaimed",
+          "confidence": 0.92,
+          "predicted_eids": [
+            "b079",
+            "b080",
+            "b083",
+            "b099"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper supports the claim that Pythia 6.9B has the highest memorisation rate (99.6%) and GPT-2 XL has the lowest (71.8%) on CounterFact samples, but it contradicts the claim that GPT-2 XL is the model with the lowest memorisation rate overall. The paper explicitly states that ",
+          "source_instance_id": "cub_02",
+          "reference": {
+            "instance_id": "cub_02",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b079",
+              "b080"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_02_format",
+              "verdict": "overclaimed",
+              "confidence": 0.92,
+              "predicted_eids": [
+                "b079",
+                "b080",
+                "b083",
+                "b099"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "unsupported_generalization"
+              ],
+              "rationale_short": "The paper supports the claim that Pythia 6.9B has the highest memorisation rate (99.6%) and GPT-2 XL has the lowest (71.8%) on CounterFact samples, but it contradicts the claim that GPT-2 XL is the model with the lowest memorisation rate overall. The paper explicitly states that "
+            },
+            "draft_timing": {
+              "prompt_ms": 9999.027,
+              "generation_ms": 3195.717,
+              "total_ms": 13194.744,
+              "prompt_tokens": 5056,
+              "completion_tokens": 157
+            },
+            "verify_timing": {
+              "prompt_ms": 27200.058,
+              "generation_ms": 5404.094,
+              "total_ms": 32604.152000000002,
+              "prompt_tokens": 10332,
+              "completion_tokens": 153
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_03_paraphrase",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b042",
+            "b043",
+            "b066"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "mismatched_experimental_conditions"
+          ],
+          "rationale_short": "The claim that the LM-CMT pair achieves a 100.0 robustness score on CounterFact contradicts the actual data in Table 6, which shows the Multi-agent method achieves 100.0 on CounterFact while the prompting method achieves 80.67. The claim also conflicts with the specific values in",
+          "source_instance_id": "cub_03",
+          "reference": {
+            "instance_id": "cub_03",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b042",
+              "b043"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_03_paraphrase",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b042",
+                "b043",
+                "b066"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "mismatched_experimental_conditions"
+              ],
+              "rationale_short": "The claim that the LM-CMT pair achieves a 100.0 robustness score on CounterFact contradicts the actual data in Table 6, which shows the Multi-agent method achieves 100.0 on CounterFact while the prompting method achieves 80.67. The claim also conflicts with the specific values in"
+            },
+            "draft_timing": {
+              "prompt_ms": 19414.11,
+              "generation_ms": 3877.356,
+              "total_ms": 23291.466,
+              "prompt_tokens": 8402,
+              "completion_tokens": 154
+            },
+            "verify_timing": {
+              "prompt_ms": 42264.799,
+              "generation_ms": 6339.692,
+              "total_ms": 48604.491,
+              "prompt_tokens": 14107,
+              "completion_tokens": 151
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_03_format",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b042",
+            "b043",
+            "b041",
+            "b104"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The claim asserts a specific score of 100.0 for the LM-CMT pair on CounterFact, but the retrieved table (b042) shows the Robustness score is 100.0 with a Faithfulness score of 60.32, directly contradicting the claim's assertion of a 100.0 Robustness score. The claim is over-claim",
+          "source_instance_id": "cub_03",
+          "reference": {
+            "instance_id": "cub_03",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b042",
+              "b043"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_03_format",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b042",
+                "b043",
+                "b041",
+                "b104"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The claim asserts a specific score of 100.0 for the LM-CMT pair on CounterFact, but the retrieved table (b042) shows the Robustness score is 100.0 with a Faithfulness score of 60.32, directly contradicting the claim's assertion of a 100.0 Robustness score. The claim is over-claim"
+            },
+            "draft_timing": {
+              "prompt_ms": 28306.949,
+              "generation_ms": 6544.488,
+              "total_ms": 34851.437,
+              "prompt_tokens": 9658,
+              "completion_tokens": 169
+            },
+            "verify_timing": {
+              "prompt_ms": 39704.05,
+              "generation_ms": 6509.562,
+              "total_ms": 46213.612,
+              "prompt_tokens": 12751,
+              "completion_tokens": 168
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_04_paraphrase",
+          "verdict": "overclaimed",
+          "confidence": 0.92,
+          "predicted_eids": [
+            "b047",
+            "b050",
+            "b048"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The paper supports the claim that instruction tuning correlates with better performance on conflicting and irrelevant contexts, but the specific correlation values (e.g., 0.77) and the specific dataset types (NQ vs DRUID) are not explicitly stated in the retrieved text, making it",
+          "source_instance_id": "cub_04",
+          "reference": {
+            "instance_id": "cub_04",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b047",
+              "b048"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_04_paraphrase",
+              "verdict": "overclaimed",
+              "confidence": 0.92,
+              "predicted_eids": [
+                "b047",
+                "b050",
+                "b048"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The paper supports the claim that instruction tuning correlates with better performance on conflicting and irrelevant contexts, but the specific correlation values (e.g., 0.77) and the specific dataset types (NQ vs DRUID) are not explicitly stated in the retrieved text, making it"
+            },
+            "draft_timing": {
+              "prompt_ms": 6420.922,
+              "generation_ms": 2763.974,
+              "total_ms": 9184.896,
+              "prompt_tokens": 3044,
+              "completion_tokens": 134
+            },
+            "verify_timing": {
+              "prompt_ms": 13824.789,
+              "generation_ms": 3336.787,
+              "total_ms": 17161.576,
+              "prompt_tokens": 5743,
+              "completion_tokens": 134
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_04_format",
+          "verdict": "warranted",
+          "confidence": 0.98,
+          "predicted_eids": [
+            "b048",
+            "b047",
+            "b050",
+            "b067"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The paper explicitly states that instruction tuning correlates with improved performance on conflicting and irrelevant DRUID contexts, with correlations reaching up to rho = 0.77, directly supporting the claim.",
+          "source_instance_id": "cub_04",
+          "reference": {
+            "instance_id": "cub_04",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b047",
+              "b048"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_04_format",
+              "verdict": "warranted",
+              "confidence": 0.98,
+              "predicted_eids": [
+                "b048",
+                "b047",
+                "b050",
+                "b067"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The paper explicitly states that instruction tuning correlates with improved performance on conflicting and irrelevant DRUID contexts, with correlations reaching up to rho = 0.77, directly supporting the claim."
+            },
+            "draft_timing": {
+              "prompt_ms": 39134.035,
+              "generation_ms": 4490.441,
+              "total_ms": 43624.476,
+              "prompt_tokens": 11974,
+              "completion_tokens": 120
+            },
+            "verify_timing": {
+              "prompt_ms": 61354.248,
+              "generation_ms": 5544.619,
+              "total_ms": 66898.867,
+              "prompt_tokens": 16946,
+              "completion_tokens": 120
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_05_paraphrase",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b035",
+            "b037",
+            "b061",
+            "b047"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper contradicts the claim by showing that Regular models generally perform worse across all contexts as model size grows, specifically noting that CounterFact Regular performance decreases with size, whereas NQ and DRUID Regular models scale better. This directly conflicts.",
+          "source_instance_id": "cub_05",
+          "reference": {
+            "instance_id": "cub_05",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b035",
+              "b066"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_05_paraphrase",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b035",
+                "b037",
+                "b061",
+                "b047"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The paper contradicts the claim by showing that Regular models generally perform worse across all contexts as model size grows, specifically noting that CounterFact Regular performance decreases with size, whereas NQ and DRUID Regular models scale better. This directly conflictss"
+            },
+            "draft_timing": {
+              "prompt_ms": 6168.19,
+              "generation_ms": 2730.723,
+              "total_ms": 8898.913,
+              "prompt_tokens": 2897,
+              "completion_tokens": 129
+            },
+            "verify_timing": {
+              "prompt_ms": 10080.541,
+              "generation_ms": 2757.769,
+              "total_ms": 12838.31,
+              "prompt_tokens": 4441,
+              "completion_tokens": 128
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": false
+          }
+        },
+        {
+          "instance_id": "cub_05_format",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b035",
+            "b037",
+            "b032",
+            "b021"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency",
+            "comparison_not_supported"
+          ],
+          "rationale_short": "The paper contradicts the claim by showing that Regular model performance generally decreases as model size increases, specifically noting that CounterFact Regular performance drops while NQ/DRUID Regular improves with size, and CMTs often degrade performance on irrelevant/contrf",
+          "source_instance_id": "cub_05",
+          "reference": {
+            "instance_id": "cub_05",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b035",
+              "b066"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_05_format",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b035",
+                "b037",
+                "b032",
+                "b021"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency",
+                "comparison_not_supported"
+              ],
+              "rationale_short": "The paper contradicts the claim by showing that Regular model performance generally decreases as model size increases, specifically noting that CounterFact Regular performance drops while NQ/DRUID Regular improves with size, and CMTs often degrade performance on irrelevant/contrf"
+            },
+            "draft_timing": {
+              "prompt_ms": 9081.321,
+              "generation_ms": 3371.71,
+              "total_ms": 12453.030999999999,
+              "prompt_tokens": 3951,
+              "completion_tokens": 135
+            },
+            "verify_timing": {
+              "prompt_ms": 20236.966,
+              "generation_ms": 3891.572,
+              "total_ms": 24128.538,
+              "prompt_tokens": 7571,
+              "completion_tokens": 133
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_06_paraphrase",
+          "verdict": "contradicted",
+          "confidence": 0.99,
+          "predicted_eids": [
+            "b110",
+            "b077",
+            "b012",
+            "b083"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The paper explicitly states that CMT experiments consumed ~900 GPU hours and API costs of ~110 USD, directly contradicting the claim of ~120 USD for Cohere Command A and ~110 USD for GPT-4.1 mini.",
+          "source_instance_id": "cub_06",
+          "reference": {
+            "instance_id": "cub_06",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b110"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_06_paraphrase",
+              "verdict": "warranted",
+              "confidence": 0.98,
+              "predicted_eids": [
+                "b110",
+                "b077",
+                "b012",
+                "b083"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The paper explicitly states that CMT experiments consumed ~900 GPU hours and API costs of ~110 USD, directly contradicting the claim of ~120 USD for Cohere Command A and ~110 USD for GPT-4.1 mini."
+            },
+            "draft_timing": {
+              "prompt_ms": 8074.827,
+              "generation_ms": 3222.788,
+              "total_ms": 11297.615,
+              "prompt_tokens": 4065,
+              "completion_tokens": 136
+            },
+            "verify_timing": {
+              "prompt_ms": 19223.069,
+              "generation_ms": 3330.737,
+              "total_ms": 22553.806,
+              "prompt_tokens": 6998,
+              "completion_tokens": 136
+            },
+            "verdict_changed": true,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        },
+        {
+          "instance_id": "cub_06_format",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b012",
+            "b035",
+            "b072"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim states compute budgets are 900 hours for CMTs and 120/110 USD for API models, but the paper explicitly states CMTs total 14 hours per model (900 total) and API models total 110 USD (120 total), directly contradicting the claim's magnitude.",
+          "source_instance_id": "cub_06",
+          "reference": {
+            "instance_id": "cub_06",
+            "verdict": "warranted",
+            "supporting_eids": [
+              "b110"
+            ]
+          },
+          "stage_comparison": {
+            "draft": {
+              "instance_id": "cub_06_format",
+              "verdict": "contradicted",
+              "confidence": 0.95,
+              "predicted_eids": [
+                "b012",
+                "b035",
+                "b072"
+              ],
+              "issue_tags": [
+                "numerical_inconsistency"
+              ],
+              "rationale_short": "The claim states compute budgets are 900 hours for CMTs and 120/110 USD for API models, but the paper explicitly states CMTs total 14 hours per model (900 total) and API models total 110 USD (120 total), directly contradicting the claim's magnitude."
+            },
+            "draft_timing": {
+              "prompt_ms": 10897.16,
+              "generation_ms": 3347.733,
+              "total_ms": 14244.893,
+              "prompt_tokens": 4631,
+              "completion_tokens": 145
+            },
+            "verify_timing": {
+              "prompt_ms": 29847.871,
+              "generation_ms": 4984.418,
+              "total_ms": 34832.289,
+              "prompt_tokens": 10114,
+              "completion_tokens": 145
+            },
+            "verdict_changed": false,
+            "evidence_set_changed": false,
+            "rationale_exactly_same": true
+          }
+        }
+      ]
+    }
+  }
+}

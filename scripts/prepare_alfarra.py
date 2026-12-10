@@ -88,6 +88,7 @@ def main():
     sources.append({
         "paper_id": PAPER_ID, "title": TITLE, "source": SOURCE["url"],
         "authors": SOURCE["authors"], "year": SOURCE["year"],
+        "version": "ICML 2024, PMLR volume 235, proceedings version",
         "locations": {
             block["bid"]: ", ".join(
                 [block["section"], *([block["label"]] if "label" in block else []), f"p. {block['page']}"]

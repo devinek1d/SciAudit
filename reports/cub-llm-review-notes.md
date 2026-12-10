@@ -1,7 +1,6 @@
 # CUB: заметки для проверки LLM-ответов (llm_corrected)
 
-Золотой стандарт — `data/submission/manual.jsonl` (6 claims, все `warranted`).
-При написании `llm_corrected.jsonl` сверяться с этим списком.
+Предварительные метки CUB сохранены в `data/review/cub_author_labels.jsonl`. Этот лист относится к прежнему прогону Gemini. Для проверки ответов Qwen используй [новый лист сверки](../data/review/qwen_review_worksheet.jsonl).
 
 ## Gold-блоки (ручная разметка)
 

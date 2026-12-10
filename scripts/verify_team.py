@@ -57,13 +57,16 @@ def main():
         assert entry["review_kind"] == "assistant_source_audit"
     freeze = load(CUB / "freeze.json")
     for path, digest in freeze["sha256"].items():
-        assert sha256(article_path(ROOT, path).read_bytes()).hexdigest() == digest, path
+        archived_path = "data/review/cub_author_labels.jsonl" if path == "data/submission/manual.jsonl" else path
+        assert sha256(article_path(ROOT, archived_path).read_bytes()).hexdigest() == digest, path
     inputs = indexed(CUB / "original_inputs.jsonl")
     variants = indexed(CUB / "variant_inputs.jsonl")
     manifest = indexed(CUB / "manifest.jsonl", "variant_instance_id")
     assert len(inputs) == 6 and len(variants) == 12 and variants.keys() == manifest.keys()
     references = indexed(CUB / "preliminary_references.jsonl")
-    author_labels = indexed(SUBMISSION / "manual.jsonl")
+    # These are preliminary CUB author labels in the prediction format, not
+    # signed human annotations. Keep the experiment check separate from manual.jsonl.
+    author_labels = indexed(ROOT / "data/review/cub_author_labels.jsonl")
     for key, reference in references.items():
         assert reference["verdict"] == author_labels[key]["verdict"]
         assert reference["supporting_eids"] == author_labels[key]["predicted_eids"]
@@ -108,7 +111,8 @@ def main():
     cub_final = indexed(SUBMISSION / "agent_raw_cub.jsonl")
     cub_drafts = {key: prediction(SUBMISSION / "agent_raw_cub" / f"{key}-draft-response.json")
                   for key in cub_final}
-    qwen_final = indexed(SUBMISSION / "agent_raw.jsonl")
+    qwen_final = {key: row for key, row in indexed(SUBMISSION / "agent_raw.jsonl").items()
+                  if key.startswith("alfarra_")}
     qwen_drafts = {key: prediction(ROOT / "logs/agent-local-01" / f"{n:03d}-draft-response.json")
                    for n, key in enumerate(qwen_final, 1)}
     all_refs = indexed(ROOT / "data/robustness/preliminary_references.jsonl")

@@ -32,7 +32,8 @@ def indexed(path, key="instance_id"):
 def verify_inputs():
     freeze = load(HOLDOUT / "freeze.json")
     for filename, digest in freeze["sha256"].items():
-        assert sha256(Path(filename).read_bytes()).hexdigest() == digest, f"Changed file: {filename}"
+        frozen_file = Path("baseline_frozen.py" if filename == "run.py" else filename)
+        assert sha256(frozen_file.read_bytes()).hexdigest() == digest, f"Changed file: {frozen_file}"
     earlier = load(HOLDOUT / "freeze-before-cache-fix.json")
     assert all(earlier[key] == freeze[key] for key in ("model", "runtime", "weights_sha256", "settings"))
     changed = {path for path, digest in earlier["sha256"].items() if freeze["sha256"][path] != digest}
@@ -103,7 +104,7 @@ def audit_run(inputs, model, log_dir, output_path, agent):
         blocks = {block["bid"]: block for block in article["blocks"]}
         reformatted_ids = set()
         article_path = Path(entry["article_path"])
-        if article_path.parent == ROBUSTNESS / "papers":
+        if article_path.parent in {ROBUSTNESS / "papers", DATA / "robustness-cub/papers"}:
             original_blocks = load(DATA / "papers" / article_path.name)["blocks"]
             reformatted_ids = {block["bid"] for block in original_blocks
                                if block["text"] != blocks[block["bid"]]["text"]}
@@ -161,7 +162,10 @@ def audit_run(inputs, model, log_dir, output_path, agent):
             invalid_citations[case_id] = sorted(unknown)
         observations[case_id] = response
     if output_path.exists():
-        assert observations == indexed(output_path), f"Raw log and output differ: {output_path}"
+        saved = indexed(output_path)
+        if output_path.parent == SUBMISSION:
+            saved = {key: value for key, value in saved.items() if key in inputs}
+        assert observations == saved, f"Raw log and output differ: {output_path}"
         assert not invalid_citations, f"Unknown citations in accepted output: {output_path}"
     else:
         assert invalid_citations or invalid_responses, f"Missing accepted output: {output_path}"

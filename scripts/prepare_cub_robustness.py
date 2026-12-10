@@ -35,7 +35,7 @@ def jsonl(path, rows):
 
 
 def main():
-    manual = {row["instance_id"]: row for row in records(SUBMISSION / "manual.jsonl")}
+    manual = {row["instance_id"]: row for row in records(ROOT / "data/review/cub_author_labels.jsonl")}
     selected = [row for row in records(SUBMISSION / "inputs.jsonl") if row["paper_id"] == PAPER_ID]
     assert len(selected) == 6, f"expected 6 CUB claims, got {len(selected)}"
 
@@ -84,7 +84,7 @@ def main():
             path: sha256(Path(path).read_bytes()).hexdigest() for path in (
                 "schemas/prediction.schema.json",
                 "data/submission/inputs.jsonl",
-                "data/submission/manual.jsonl",
+                "data/review/cub_author_labels.jsonl",
                 "data/robustness-cub/original_inputs.jsonl",
                 "data/robustness-cub/variant_inputs.jsonl",
                 "data/robustness-cub/manifest.jsonl",

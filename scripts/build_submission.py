@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REQUIRED = [
-    "README.md", "README-ru.md", "requirements.txt", "run.py", "run_agent.py",
+    "README.md", "README-ru.md", "requirements.txt", "run.py", "run_agent.py", "baseline_frozen.py",
     "output/pdf/alfarra24a.pdf", "output/pdf/1512.03385v1.pdf",
     "output/pdf/cub_paper.pdf",
     "data/submission/inputs.jsonl", "data/submission/llm_raw.jsonl",
@@ -20,6 +20,7 @@ DIRECTORIES = [
     "logs/baseline-local-01", "logs/baseline-local-02", "logs/agent-local-01",
     "logs/holdout-baseline-01", "logs/holdout-agent-01",
     "logs/robustness-agent-01", "logs/robustness-original-02", "logs/robustness-agent-03",
+    "logs/cub-qwen-original-baseline", "logs/cub-qwen-original-agent", "logs/cub-qwen-variant-agent",
 ]
 
 

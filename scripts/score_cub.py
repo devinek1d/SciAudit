@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GOLD = {  # from data/submission/manual.jsonl
+GOLD = {  # From the preliminary labels in data/review/cub_author_labels.jsonl.
     "cub_01": {"b013"},
     "cub_02": {"b079", "b080"},
     "cub_03": {"b042", "b043"},

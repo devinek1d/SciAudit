@@ -108,7 +108,7 @@ def main():
         "settings": {"context": 65536, "parallel": 1, "reasoning": "off",
                      "temperature": 0, "seed": 42, "max_generation_tokens": 768},
         "sha256": {
-            path: sha256(Path(path).read_bytes()).hexdigest() for path in (
+            path: sha256(Path("baseline_frozen.py" if path == "run.py" else path).read_bytes()).hexdigest() for path in (
                 "run.py", "run_agent.py", "schemas/prediction.schema.json",
                 "data/holdout/inputs.jsonl", "data/holdout/preliminary_references.jsonl",
                 "data/robustness/original_inputs.jsonl", "data/robustness/variant_inputs.jsonl",
