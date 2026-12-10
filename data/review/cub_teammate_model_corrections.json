@@ -3,8 +3,15 @@
   "reviewer_role": "CUB teammate",
   "provenance": "Данис передал решения напарника на скриншоте и подтвердил их от его имени. Помощник перенёс решения в машиночитаемый вид и сверил изменения с исходными ответами.",
   "total_human_minutes": 93,
-  "minutes_scope": "combined_total_for_all_12_cub_model_responses_reported_by_team_leader",
-  "per_claim_minutes": null,
+  "minutes_scope": "combined_baseline_and_agent_per_claim_reported_by_team_leader",
+  "per_claim_minutes": {
+    "cub_01": 15,
+    "cub_02": 13,
+    "cub_03": 17,
+    "cub_04": 16,
+    "cub_05": 18,
+    "cub_06": 14
+  },
   "per_method_minutes": null,
   "responses": [
     {
