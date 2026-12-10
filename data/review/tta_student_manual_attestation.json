@@ -11,7 +11,7 @@
   ],
   "attestation": "Данис сообщил, что записал вердикты и доказательства до подсказок, и подтвердил, что шесть присланных строк совпадают с первыми записями по вердиктам, блокам и объяснениям.",
   "recorded_by": "assistant",
-  "original_manual_human_minutes": null,
+  "original_manual_human_minutes": 117,
   "later_source_review_file": "data/review/tta_student_review.jsonl",
   "later_source_review_minutes_not_reused": true,
   "rows_match_original_according_to_student": true,
@@ -69,5 +69,14 @@
       ],
       "rationale": "В разделе 4.3 сравнивают пять методов при пяти относительных скоростях потока: 1/16, 1/8, 1/4, 1/2 и 1. На рисунке 4 у EATA наименьшая средняя ошибка при каждой скорости, что подтверждает текст результатов на странице 8."
     }
-  ]
+  ],
+  "original_manual_human_minutes_by_claim": {
+    "alfarra_01": 23,
+    "alfarra_02": 18,
+    "alfarra_03": 20,
+    "alfarra_04": 17,
+    "alfarra_05": 15,
+    "alfarra_06": 24
+  },
+  "timing_provenance": "Данис уточнил, что шесть замеров относятся к первой ручной разметке TTA до просмотра подсказок, а не к последующей сверке."
 }

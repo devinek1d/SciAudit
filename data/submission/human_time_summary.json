@@ -1,5 +1,13 @@
 {
-  "tta_original_manual_minutes": null,
+  "tta_original_manual_minutes": 117,
+  "tta_original_manual_by_claim_minutes": {
+    "alfarra_01": 23,
+    "alfarra_02": 18,
+    "alfarra_03": 20,
+    "alfarra_04": 17,
+    "alfarra_05": 15,
+    "alfarra_06": 24
+  },
   "cub_original_manual_total_minutes": 101,
   "tta_both_model_methods_by_claim": {
     "alfarra_01": 13,
@@ -10,7 +18,7 @@
     "alfarra_06": 13
   },
   "cub_both_model_methods_total_minutes": 93,
-  "tta_later_source_verification_total_minutes": 117,
+  "tta_later_source_verification_total_minutes": null,
   "cub_cross_review_by_claim_minutes": {
     "cub_01": 14,
     "cub_02": 15,
