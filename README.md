@@ -4,5 +4,7 @@ SciAudit compares a single-pass baseline with a search-and-verify agent. Both me
 
 - [Report (PDF, Russian)](output/submission/SciAudit-report-ru.pdf)
 - [Defense slides (PowerPoint, Russian)](output/submission/SciAudit-defense-ru.pptx)
-- [English report](reports/report.md)
+- [Historical English report](reports/report.md)
 - [Submission checklist](reports/submission-checklist-ru.md)
+
+The 12 agreed labels and independent reviews are included. Human review of CUB Qwen outputs is still pending; see the Russian checklist.

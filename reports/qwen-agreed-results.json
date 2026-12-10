@@ -1,0 +1,90 @@
+{
+  "originals": {
+    "alfarra_llm": {
+      "verdict": [
+        2,
+        6
+      ],
+      "precision": [
+        1,
+        24
+      ],
+      "recall": [
+        1,
+        11
+      ]
+    },
+    "cub_llm": {
+      "verdict": [
+        6,
+        6
+      ],
+      "precision": [
+        2,
+        19
+      ],
+      "recall": [
+        2,
+        10
+      ]
+    },
+    "alfarra_agent": {
+      "verdict": [
+        0,
+        6
+      ],
+      "precision": [
+        5,
+        23
+      ],
+      "recall": [
+        5,
+        11
+      ]
+    },
+    "cub_agent": {
+      "verdict": [
+        2,
+        6
+      ],
+      "precision": [
+        8,
+        23
+      ],
+      "recall": [
+        8,
+        10
+      ]
+    }
+  },
+  "human_checked_stability": {
+    "alfarra_claim_paraphrase": {
+      "n": 4,
+      "unchanged_verdict": 4,
+      "unchanged_evidence": 1,
+      "accuracy_before": 0,
+      "accuracy_after": 0
+    },
+    "alfarra_article_format": {
+      "n": 4,
+      "unchanged_verdict": 4,
+      "unchanged_evidence": 3,
+      "accuracy_before": 0,
+      "accuracy_after": 0
+    },
+    "cub_claim_paraphrase": {
+      "n": 4,
+      "unchanged_verdict": 0,
+      "unchanged_evidence": 0,
+      "accuracy_before": 2,
+      "accuracy_after": 0
+    },
+    "cub_article_format": {
+      "n": 4,
+      "unchanged_verdict": 2,
+      "unchanged_evidence": 1,
+      "accuracy_before": 2,
+      "accuracy_after": 1
+    }
+  }
+}

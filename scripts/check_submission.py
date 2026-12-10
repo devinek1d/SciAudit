@@ -60,7 +60,6 @@ def main():
             problems.append(f"{filename}: missing")
             continue
         try:
-            validate_rows(kind, path, inputs=inputs)
             rows = read_rows(path)
             found = {row["instance_id"] for row in rows}
             missing = sorted(expected - found)
@@ -70,6 +69,7 @@ def main():
                 incorrect = sorted(row["instance_id"] for row in rows if row["method"] != method)
                 if incorrect:
                     problems.append(f"{filename}: wrong method for {', '.join(incorrect)}")
+            validate_rows(kind, path, inputs=inputs)
             print(f"{filename}: {len(rows)}/{len(expected)} valid records")
         except (OSError, ValueError, KeyError) as error:
             problems.append(f"{filename}: {error}")

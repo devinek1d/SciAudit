@@ -1,0 +1,61 @@
+{
+  "tta_original_manual_minutes": 117,
+  "tta_original_manual_by_claim_minutes": {
+    "alfarra_01": 23,
+    "alfarra_02": 18,
+    "alfarra_03": 20,
+    "alfarra_04": 17,
+    "alfarra_05": 15,
+    "alfarra_06": 24
+  },
+  "cub_original_manual_by_claim_minutes": {
+    "cub_01": 16,
+    "cub_02": 17,
+    "cub_03": 15,
+    "cub_04": 18,
+    "cub_05": 17,
+    "cub_06": 18
+  },
+  "cub_original_manual_total_minutes": 101,
+  "tta_both_model_methods_by_claim": {
+    "alfarra_01": 13,
+    "alfarra_02": 14,
+    "alfarra_03": 11,
+    "alfarra_04": 16,
+    "alfarra_05": 14,
+    "alfarra_06": 13
+  },
+  "tta_later_source_verification_total_minutes": null,
+  "cub_cross_review_by_claim_minutes": {
+    "cub_01": 14,
+    "cub_02": 15,
+    "cub_03": 23,
+    "cub_04": 21,
+    "cub_05": 14,
+    "cub_06": 16
+  },
+  "tta_teammate_cross_review_by_claim_minutes": {
+    "alfarra_01": 16,
+    "alfarra_02": 17,
+    "alfarra_03": 18,
+    "alfarra_04": 18,
+    "alfarra_05": 17,
+    "alfarra_06": 16
+  },
+  "notes": [
+    "null: отдельный замер для этой строки не предоставлен",
+    "В final_annotations указано время перекрёстных проверок: Даниса по CUB и напарника по TTA.",
+    "Время двух методов не разбито: суммы не годятся для сравнения трудозатрат LLM и агента.",
+    "Замеры CUB Gemini не относятся к Qwen. Для ответов CUB Qwen подтверждённых замеров нет."
+  ],
+  "cub_gemini_both_model_methods_total_minutes": 93,
+  "cub_gemini_both_model_methods_by_claim": {
+    "cub_01": 15,
+    "cub_02": 13,
+    "cub_03": 17,
+    "cub_04": 16,
+    "cub_05": 18,
+    "cub_06": 14
+  },
+  "cub_qwen_model_review_minutes": null
+}

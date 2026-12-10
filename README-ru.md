@@ -38,7 +38,9 @@ python scripts/build_submission.py
 
 ## Ручная разметка и согласование
 
-Для самостоятельной перекрёстной проверки подготовлены листы [Alfarra](reports/independent-review/alfarra-ru.md) и [CUB](reports/independent-review/cub-ru.md). После проверки каждый участник сохраняет свои решения с помощью `scripts/collect_annotation.py`. Команда `python scripts/check_submission.py` сверяет покрытие обязательных файлов по всем 12 утверждениям. Фактические замеры, независимые решения и итоговая согласованная разметка ожидают подтверждения участников.
+Команда согласовала все 12 утверждений. В [ручной разметке](data/submission/manual.jsonl), [рецензиях](data/submission/reviews.jsonl) и [итоговых метках](data/submission/final_annotations.jsonl) по 12 записей. Смысл восьми перефразировок подтвердили напарники; [подтверждения](data/review/paraphrase_reviews.jsonl) хранятся отдельно, чтобы не менять зафиксированные входы эксперимента.
+
+В сравнении Qwen пересчитаны [метрики по согласованным меткам](reports/qwen-agreed-results.json): `python scripts/score_confirmed_qwen.py`. Исправления ответов Qwen на Alfarra перенесены без изменений. Для CUB на Qwen [подготовлены 12 предложений](reports/independent-review/cub-qwen-pending-ru.md), которые автор CUB ещё должен сверить. Замеры проверки CUB на Gemini хранятся в [сводке](data/submission/human_time_summary.json) и к Qwen не относятся. Строгий валидатор пока не проходит по двум файлам исправлений: у Alfarra время засекали совместно, у CUB на Qwen нет подтверждённых записей.
 
 Формы и порядок записи для всех пяти обязательных JSONL собраны в инструкции. [Формы ручной разметки](reports/independent-review/records-ru.md)
 
