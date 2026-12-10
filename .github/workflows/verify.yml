@@ -21,7 +21,7 @@ jobs:
           python scripts/verify_evaluation.py
           python scripts/score_qwen_cub.py --require-complete
           python scripts/score_agreed_qwen.py --check
-          python scripts/check_submission.py --allow-missing-correction-times
+          python scripts/check_submission.py
           python scripts/validate.py --kind input --path data/submission/inputs.jsonl
           python scripts/validate.py --kind prediction --path data/submission/llm_raw.jsonl --inputs data/submission/inputs.jsonl
           python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl

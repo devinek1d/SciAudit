@@ -38,7 +38,7 @@ python scripts/build_submission.py
 
 ## Ручная разметка и согласование
 
-Команда `python scripts/check_submission.py` сверяет покрытие обязательных файлов по всем 12 утверждениям. В `main` есть 12 исходных ручных записей, 12 рецензий и 12 согласованных меток. По CUB приняты все 12 исправлений ответов Qwen. [Лист сверки 12 ответов CUB на Qwen](reports/independent-review/cub-qwen-review-ru.md). Для CUB на Qwen есть раздельные замеры по обоим методам. Для Alfarra сохранён общий замер.
+Команда `python scripts/check_submission.py` сверяет покрытие обязательных файлов по всем 12 утверждениям. В `main` есть 12 исходных ручных записей, 12 рецензий и 12 согласованных меток. По CUB приняты все 12 исправлений ответов Qwen. [Лист сверки 12 ответов CUB на Qwen](reports/independent-review/cub-qwen-review-ru.md). Для обоих методов и обеих статей внесены раздельные замеры по каждому утверждению. [Сводка времени](data/submission/human_time_summary.json)
 
 Формы и порядок записи для всех пяти обязательных JSONL собраны в инструкции. [Формы ручной разметки](reports/independent-review/records-ru.md)
 
