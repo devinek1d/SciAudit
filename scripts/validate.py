@@ -46,7 +46,7 @@ def read_rows(path):
     return [json.loads(path.read_text(encoding="utf-8-sig"))]
 
 
-def validate_rows(kind, path, *, inputs=None):
+def validate_rows(kind, path, *, inputs=None, allow_missing_correction_times=False):
     """Return the number of records, or raise ValueError with a useful location."""
     schema = json.loads((SCHEMAS / SCHEMA_NAMES[kind]).read_text(encoding="utf-8"))
     checker = Draft202012Validator(schema)
@@ -61,7 +61,13 @@ def validate_rows(kind, path, *, inputs=None):
         if len(input_rows) != len(read_rows(inputs)):
             raise ValueError(f"{inputs}: duplicate instance_id")
     for number, row in enumerate(rows, 1):
-        error = next(checker.iter_errors(row), None)
+        missing_correction_time = (allow_missing_correction_times and kind == "annotation" and isinstance(row, dict)
+                                   and row.get("method") in {"llm_corrected", "agent_corrected"}
+                                   and "human_minutes" in row and row["human_minutes"] is None)
+        errors = checker.iter_errors(row)
+        error = next((error for error in errors
+                      if not (missing_correction_time and error.validator == "type"
+                              and list(error.path) == ["human_minutes"])), None)
         if error is not None:
             location = ".".join(map(str, error.absolute_path)) or "record"
             raise ValueError(f"{path}:{number}: {location}: {error.message}")
@@ -79,7 +85,7 @@ def validate_rows(kind, path, *, inputs=None):
             for field in fields:
                 if placeholder_id(row.get(field)):
                     raise ValueError(f"{path}:{number}: {field} is a template placeholder")
-            if kind == "annotation" and row["human_minutes"] <= 0:
+            if kind == "annotation" and not missing_correction_time and row["human_minutes"] <= 0:
                 raise ValueError(f"{path}:{number}: human_minutes must be actual positive elapsed time")
             if kind == "review" and not row["source_checked"]:
                 raise ValueError(f"{path}:{number}: reviewer has not checked the source")

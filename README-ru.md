@@ -28,7 +28,8 @@ python run.py --method agent --input data/submission/inputs.jsonl --output tmp/r
 ```powershell
 python scripts/verify_evaluation.py
 python scripts/verify_team.py
-python scripts/score_qwen_cub.py
+python scripts/score_qwen_cub.py --require-complete
+python scripts/score_agreed_qwen.py --check
 python scripts/build_submission.py
 ```
 
@@ -38,7 +39,7 @@ python scripts/build_submission.py
 
 ## Ручная разметка и согласование
 
-Для самостоятельной перекрёстной проверки подготовлены листы [Alfarra](reports/independent-review/alfarra-ru.md) и [CUB](reports/independent-review/cub-ru.md). После проверки каждый участник сохраняет свои решения с помощью `scripts/collect_annotation.py`. Команда `python scripts/check_submission.py` сверяет покрытие обязательных файлов по всем 12 утверждениям. Фактические замеры, независимые решения и итоговая согласованная разметка ожидают подтверждения участников.
+Для самостоятельной перекрёстной проверки подготовлены листы [Alfarra](reports/independent-review/alfarra-ru.md) и [CUB](reports/independent-review/cub-ru.md). После проверки каждый участник сохраняет свои решения с помощью `scripts/collect_annotation.py`. Команда `python scripts/check_submission.py` сверяет покрытие обязательных файлов по всем 12 утверждениям. В `main` есть 12 исходных ручных записей, 12 рецензий и 12 согласованных меток. Для исправлений CUB по Qwen рассчитаны правки по согласованным меткам. Эти черновики ещё требуют проверки участников. Отдельные времена исправлений для двух методов отсутствуют.
 
 Формы и порядок записи для всех пяти обязательных JSONL собраны в инструкции. [Формы ручной разметки](reports/independent-review/records-ru.md)
 

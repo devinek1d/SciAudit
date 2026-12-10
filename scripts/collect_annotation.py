@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--kind", choices=DESTINATIONS, required=True)
     parser.add_argument("--record", type=Path, required=True,
                         help="A JSON file written by the actual annotator or reviewer.")
+    parser.add_argument("--replace-incomplete", action="store_true",
+                        help="Replace an existing draft correction or correction with missing time.")
     parser.add_argument("--data-dir", type=Path, default=Path("data/submission"))
     args = parser.parse_args()
     directory = resolve(args.data_dir)
@@ -78,15 +80,22 @@ def main():
             if changed and not record["changes_from_raw"]:
                 raise ValueError("Verdict or evidence changed; changes_from_raw must describe it")
         existing = read_rows(destination) if destination.is_file() else []
-        if any(row["instance_id"] == instance_id for row in existing):
-            raise ValueError(f"{destination}: {instance_id} already exists")
         # Reject malformed existing records instead of silently mixing formats.
         if existing:
-            validate_rows(schema_kind, destination, inputs=inputs)
+            validate_rows(schema_kind, destination, inputs=inputs, allow_missing_correction_times=True)
+        previous = next((row for row in existing if row["instance_id"] == instance_id), None)
+        if previous is not None:
+            replaceable = (args.kind in {"llm_corrected", "agent_corrected"}
+                           and (previous["review_status"] == "draft" or previous["human_minutes"] is None))
+            if not (args.replace_incomplete and replaceable and record["review_status"] in {"agreed", "resolved"}):
+                raise ValueError(f"{destination}: {instance_id} already exists")
+            merged = [record if row is previous else row for row in existing]
+        else:
+            merged = [*existing, record]
         directory.mkdir(parents=True, exist_ok=True)
         temporary = destination.with_suffix(destination.suffix + ".tmp")
         with temporary.open("w", encoding="utf-8", newline="\n") as stream:
-            for row in [*existing, record]:
+            for row in merged:
                 stream.write(json.dumps(row, ensure_ascii=False) + "\n")
         temporary.replace(destination)
     except (OSError, ValueError, KeyError) as error:

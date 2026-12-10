@@ -23,6 +23,8 @@ FILES = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data/submission"))
+    parser.add_argument("--allow-missing-correction-times", action="store_true",
+                        help="Check records with unknown individual correction times. The course schema still requires actual times.")
     args = parser.parse_args()
     directory = resolve(args.data_dir)
     inputs = directory / "inputs.jsonl"
@@ -60,7 +62,8 @@ def main():
             problems.append(f"{filename}: missing")
             continue
         try:
-            validate_rows(kind, path, inputs=inputs)
+            validate_rows(kind, path, inputs=inputs,
+                          allow_missing_correction_times=args.allow_missing_correction_times)
             rows = read_rows(path)
             found = {row["instance_id"] for row in rows}
             missing = sorted(expected - found)
@@ -71,6 +74,13 @@ def main():
                 if incorrect:
                     problems.append(f"{filename}: wrong method for {', '.join(incorrect)}")
             print(f"{filename}: {len(rows)}/{len(expected)} valid records")
+            if method in {"llm_corrected", "agent_corrected"}:
+                unavailable = sum(row["human_minutes"] is None for row in rows)
+                drafts = sum(row["review_status"] == "draft" for row in rows)
+                if unavailable or drafts:
+                    print(f"  {unavailable} missing individual times; {drafts} draft corrections")
+                if drafts and not args.allow_missing_correction_times:
+                    problems.append(f"{filename}: {drafts} corrections await participant confirmation")
         except (OSError, ValueError, KeyError) as error:
             problems.append(f"{filename}: {error}")
     if problems:
@@ -78,7 +88,10 @@ def main():
         for problem in problems:
             print(f"- {problem}")
         return 1
-    print("Submission data are complete and structurally valid. Human provenance still requires review.")
+    if args.allow_missing_correction_times:
+        print("Structural check passed. Missing correction times and draft statuses remain as reported above.")
+    else:
+        print("Submission data are complete and structurally valid. Human provenance still requires review.")
     return 0
 
 

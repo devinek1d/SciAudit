@@ -44,6 +44,8 @@
 
 Импорт добавляет одну заполненную запись в нужный JSONL. Для остальных файлов поменяй `--kind` на соответствующий метод. Проверка готовности покажет, для каких утверждений ещё нужны записи.
 
+Чтобы внести подтверждённое исправление с реальным замером вместо существующего черновика или записи без времени, укажи `--replace-incomplete`.
+
 ```powershell
 python scripts/collect_annotation.py --kind review --record path/to/review.json
 python scripts/check_submission.py

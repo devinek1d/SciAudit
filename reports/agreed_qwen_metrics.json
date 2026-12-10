@@ -1,0 +1,200 @@
+{
+  "model": "qwen3.5-0.8b-q4-k-m",
+  "articles": {
+    "alfarra": {
+      "methods": {
+        "baseline": {
+          "verdict_agreement": [
+            2,
+            6
+          ],
+          "evidence_precision": [
+            1,
+            24
+          ],
+          "evidence_recall": [
+            1,
+            11
+          ],
+          "verdict_counts": {
+            "contradicted": 3,
+            "insufficient": 1,
+            "warranted": 2
+          },
+          "verdict_corrections": 4,
+          "evidence_corrections": 6,
+          "draft_corrections": 0
+        },
+        "agent": {
+          "verdict_agreement": [
+            0,
+            6
+          ],
+          "evidence_precision": [
+            5,
+            23
+          ],
+          "evidence_recall": [
+            5,
+            11
+          ],
+          "verdict_counts": {
+            "contradicted": 6
+          },
+          "verdict_corrections": 6,
+          "evidence_corrections": 6,
+          "draft_corrections": 0
+        }
+      },
+      "robustness": {
+        "paraphrase": {
+          "verdict_agreement": [
+            0,
+            6
+          ],
+          "evidence_precision": [
+            5,
+            22
+          ],
+          "evidence_recall": [
+            5,
+            11
+          ],
+          "verdict_counts": {
+            "contradicted": 6
+          },
+          "verdict_stable": 6,
+          "evidence_stable": 1,
+          "verified_subset": {
+            "total": 4,
+            "verdict_stable": 4,
+            "evidence_stable": 1
+          }
+        },
+        "format": {
+          "verdict_agreement": [
+            0,
+            6
+          ],
+          "evidence_precision": [
+            5,
+            24
+          ],
+          "evidence_recall": [
+            5,
+            11
+          ],
+          "verdict_counts": {
+            "contradicted": 6
+          },
+          "verdict_stable": 6,
+          "evidence_stable": 4,
+          "verified_subset": {
+            "total": 4,
+            "verdict_stable": 4,
+            "evidence_stable": 3
+          }
+        }
+      }
+    },
+    "cub": {
+      "methods": {
+        "baseline": {
+          "verdict_agreement": [
+            6,
+            6
+          ],
+          "evidence_precision": [
+            2,
+            19
+          ],
+          "evidence_recall": [
+            2,
+            10
+          ],
+          "verdict_counts": {
+            "warranted": 6
+          },
+          "verdict_corrections": 0,
+          "evidence_corrections": 6,
+          "draft_corrections": 6
+        },
+        "agent": {
+          "verdict_agreement": [
+            2,
+            6
+          ],
+          "evidence_precision": [
+            8,
+            23
+          ],
+          "evidence_recall": [
+            8,
+            10
+          ],
+          "verdict_counts": {
+            "contradicted": 3,
+            "warranted": 2,
+            "overclaimed": 1
+          },
+          "verdict_corrections": 4,
+          "evidence_corrections": 6,
+          "draft_corrections": 6
+        }
+      },
+      "robustness": {
+        "paraphrase": {
+          "verdict_agreement": [
+            0,
+            6
+          ],
+          "evidence_precision": [
+            8,
+            20
+          ],
+          "evidence_recall": [
+            8,
+            10
+          ],
+          "verdict_counts": {
+            "overclaimed": 3,
+            "contradicted": 3
+          },
+          "verdict_stable": 2,
+          "evidence_stable": 1,
+          "verified_subset": {
+            "total": 4,
+            "verdict_stable": 0,
+            "evidence_stable": 0
+          }
+        },
+        "format": {
+          "verdict_agreement": [
+            1,
+            6
+          ],
+          "evidence_precision": [
+            7,
+            23
+          ],
+          "evidence_recall": [
+            7,
+            10
+          ],
+          "verdict_counts": {
+            "contradicted": 4,
+            "overclaimed": 1,
+            "warranted": 1
+          },
+          "verdict_stable": 4,
+          "evidence_stable": 2,
+          "verified_subset": {
+            "total": 4,
+            "verdict_stable": 2,
+            "evidence_stable": 1
+          }
+        }
+      }
+    }
+  }
+}

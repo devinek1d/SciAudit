@@ -10,4 +10,4 @@ The [main report](report.md), [run instructions](../scripts/run_baseline.md), an
 
 For the earlier Gemini experiment, `qwxlyx` implemented the one-pass BM25 baseline and two-call agent, prepared the robustness variants, and reviewed raw outputs. The shared Qwen experiment reuses the CUB claims and robustness variants. [Earlier Gemini experiment](cub-report-section.md) · [Shared Qwen results](cub_qwen_metrics.json)
 
-The CUB author labels and PDF source checks are recorded separately. Independent participant decisions and review times are pending.
+Both participants' reviews, reconciled labels, and available time records are saved in `data/submission/`. Draft corrections to the CUB Qwen outputs await participant confirmation.

@@ -14,6 +14,10 @@ REQUIRED = [
     "data/robustness/original_agent_raw.jsonl", "data/robustness/agent_raw.jsonl", "reports/report.md",
     "reports/contributions.md", "reports/evaluation_results.json", "reports/team_metrics.json",
     "output/submission/SciAudit-report-ru.pdf", "output/submission/SciAudit-defense-ru.pptx",
+    "data/submission/manual.jsonl", "data/submission/llm_corrected.jsonl",
+    "data/submission/agent_corrected.jsonl", "data/submission/reviews.jsonl",
+    "data/submission/final_annotations.jsonl", "data/submission/human_time_summary.json",
+    "data/review/paraphrase_reviews.jsonl", "reports/agreed_qwen_metrics.json",
 ]
 DIRECTORIES = [
     "scripts", "schemas", "data", "reports", "archive/resnet",
