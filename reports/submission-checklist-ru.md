@@ -20,7 +20,7 @@
 
 ## Перед загрузкой
 
-Для строгой проверки нужны фактические раздельные замеры исправлений. В сводке сохранены общие замеры участников. [Лист сверки 12 ответов CUB на Qwen](independent-review/cub-qwen-review-ru.md). Для части эксперимента на устойчивость подтверждены восемь перефразировок, четыре остаются без решения. `python scripts/check_submission.py` перечисляет недостающие записи. [Рецензии](../data/submission/reviews.jsonl) · [Сверка с источниками](cross-review-ru.md)
+Раздельные замеры CUB на Qwen внесены. Для строгой проверки остаются раздельные замеры исправлений Alfarra. По Alfarra сохранён общий замер 81 минута. [Лист сверки 12 ответов CUB на Qwen](independent-review/cub-qwen-review-ru.md). Для части эксперимента на устойчивость подтверждены восемь перефразировок, четыре остаются без решения. `python scripts/check_submission.py` перечисляет недостающие записи. [Рецензии](../data/submission/reviews.jsonl) · [Сверка с источниками](cross-review-ru.md)
 
 В каталоге курса у Alfarra **ID 27**, у CUB **ID 5**. Проверьте строки своей команды в [листе выбора статей](https://docs.google.com/spreadsheets/d/1J-VBgzOlYBpTxO0L42w02if8b3RcAWLE94mgGLLzHC8/edit#gid=0).
 
