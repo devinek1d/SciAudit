@@ -1,0 +1,62 @@
+{
+  "record_kind": "teammate_original_manual_annotation_snapshot",
+  "annotator_role": "CUB teammate",
+  "provenance": "Данис передал шесть записей напарника и подтвердил, что это исходная ручная разметка до сверки с ответами моделей. Помощник только перенёс записи в отдельный файл.",
+  "total_human_minutes": 101,
+  "minutes_scope": "combined_total_for_all_6_original_cub_annotations",
+  "per_claim_minutes": null,
+  "annotations": [
+    {
+      "instance_id": "cub_01",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b013"
+      ],
+      "rationale": "Таблица 1 приводит размер тестовой части и распределение типов контекста."
+    },
+    {
+      "instance_id": "cub_02",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b079",
+        "b080"
+      ],
+      "rationale": "Таблица 19 приводит значения, а текст указывает на максимум у Pythia и минимум у GPT-2 XL."
+    },
+    {
+      "instance_id": "cub_03",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b042",
+        "b043"
+      ],
+      "rationale": "Таблица Парето-анализа приводит оба значения для этой пары LM–CMT."
+    },
+    {
+      "instance_id": "cub_04",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b047",
+        "b048"
+      ],
+      "rationale": "Таблица корреляций и сопровождающий текст описывают связь instruction tuning с результатами по разным типам контекста."
+    },
+    {
+      "instance_id": "cub_05",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b035",
+        "b066"
+      ],
+      "rationale": "В разделе анализа авторы прямо описывают закономерность для CounterFact; таблица 6 служит дополнительным источником."
+    },
+    {
+      "instance_id": "cub_06",
+      "verdict": "warranted",
+      "supporting_eids": [
+        "b110"
+      ],
+      "rationale": "Раздел о вычислительных ресурсах приводит общий бюджет и расходы на API-модели."
+    }
+  ]
+}
