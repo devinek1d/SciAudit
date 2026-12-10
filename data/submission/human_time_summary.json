@@ -1,0 +1,27 @@
+{
+  "tta_original_manual_minutes": null,
+  "cub_original_manual_total_minutes": 101,
+  "tta_both_model_methods_by_claim": {
+    "alfarra_01": 13,
+    "alfarra_02": 14,
+    "alfarra_03": 11,
+    "alfarra_04": 16,
+    "alfarra_05": 14,
+    "alfarra_06": 13
+  },
+  "cub_both_model_methods_total_minutes": 93,
+  "tta_later_source_verification_total_minutes": 117,
+  "cub_cross_review_by_claim_minutes": {
+    "cub_01": 14,
+    "cub_02": 15,
+    "cub_03": 23,
+    "cub_04": 21,
+    "cub_05": 14,
+    "cub_06": 16
+  },
+  "notes": [
+    "null: отдельный замер для этой строки не предоставлен",
+    "В final_annotations время CUB относится к перекрёстной сверке Даниса.",
+    "Время двух методов не разбито: суммы не годятся для сравнения трудозатрат LLM и агента."
+  ]
+}
