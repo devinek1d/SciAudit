@@ -53,4 +53,4 @@ python scripts/check_submission.py
 
 Для подтверждения перефразировок напарник сверяет каждую пару с оригиналом и записывает отдельную строку в `data/review/paraphrase_reviews.jsonl`. Укажи `source_instance_id`, `variant_instance_id`, `reviewer_id`, `equivalent` и `note`. Манифесты фиксируют входы уже проведённого эксперимента. [Пары Alfarra](../../data/robustness/manifest.jsonl) · [Пары CUB](../../data/robustness-cub/manifest.jsonl)
 
-Вердикты, доказательства и списки правок доступны в записях каждого метода. [Бейзлайн](../../data/submission/llm_corrected.jsonl) · [Агент](../../data/submission/agent_corrected.jsonl)
+[Что сверить по новым ответам CUB на Qwen](cub-qwen-pending-ru.md). Вердикты, доказательства и списки правок доступны в записях каждого метода. [Бейзлайн](../../data/submission/llm_corrected.jsonl) · [Агент](../../data/submission/agent_corrected.jsonl)
